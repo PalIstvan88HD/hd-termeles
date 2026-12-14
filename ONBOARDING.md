@@ -12,7 +12,7 @@
 Ne a OneDrive-ba töltsd le, hanem helyi mappába (pl. `C:\fejlesztes`):
 
 ```
-git clone https://github.com/<tulajdonos>/hd-termeles.git C:\fejlesztes\hd-termeles
+git clone https://github.com/PalIstvan88HD/hd-termeles.git C:\fejlesztes\hd-termeles
 cd C:\fejlesztes\hd-termeles
 npm install
 git switch karbantartas
