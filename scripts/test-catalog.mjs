@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {importCatalog,filterCatalog,catalogItems} from '../lib/catalog.ts';
+import write from 'write-excel-file/node';
+import {readSheet} from 'read-excel-file/node';
+const tool={id:'tool-1',kind:'tool',sku:'SZ-01',name:'Öntőforma',toolIds:[],note:'',attachments:[]};
+const attachment={key:'catalog-files/1234',name:'rajz.pdf',type:'application/pdf',size:200};
+const product={id:'p1',kind:'product',sku:'0012',name:'Régi név',toolIds:['tool-1'],note:'Fontos',attachments:[attachment]};
+const buffer=await write([[{value:'Cikkszám'},{value:'Név'},{value:'Szerszámok'}],[{value:'0012'},{value:'Új tartály'},{value:'SZ-01'}]]).toBuffer();
+const rows=await readSheet(buffer,1);const result=importCatalog(rows,'product',[tool,product]);
+assert.equal(result.errors.length,0);assert.equal(result.updates,1);assert.equal(result.items[0].id,'p1');assert.equal(result.items[0].sku,'0012');assert.deepEqual(result.items[0].attachments,[attachment]);assert.deepEqual(result.items[0].toolIds,['tool-1']);
+assert.equal(importCatalog([['Cikkszám','Név'],['1','A'],['1','B']],'product',[]).errors.length,1);
+assert.equal(importCatalog([['Cikkszám','Név','Szerszámok'],['1','A','HIÁNYZIK']],'product',[]).errors.length,1);
+assert.equal(importCatalog([['Cikkszám','Név'],['','A']],'tool',[]).errors.length,1);
+assert.throws(()=>importCatalog([['Név'],['A']],'product',[]));
+assert.equal(filterCatalog(result.items,'uj tart','001').length,1);
+assert.equal(filterCatalog(result.items,'hiányzó','001').length,0);
+assert.equal(catalogItems([product],['Régi név','Másik']).length,2);
+console.log('Catalog: XLSX round trip, leading zeros, updates, attachments, links, duplicates, validation and search passed.');

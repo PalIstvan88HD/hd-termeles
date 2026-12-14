@@ -1,0 +1,6 @@
+import {globSync,mkdirSync,rmSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+const {build}=await import((await import('node:url')).pathToFileURL(resolve(globSync('node_modules/.pnpm/esbuild*/node_modules/esbuild/lib/main.js').sort().at(-1))).href);
+const target='outputs/checks/production-preview-tests.mjs';mkdirSync('outputs/checks',{recursive:true});
+try{await build({entryPoints:['scripts/test-production-preview.ts'],bundle:true,platform:'node',format:'esm',outfile:target,alias:{'cloudflare:workers':'./scripts/testing/release-env.ts','next/headers':'./scripts/testing/release-headers.ts','next/navigation':'./scripts/testing/release-navigation.ts'},plugins:[{name:'client-only-decoder-fixture',setup(b){b.onResolve({filter:/^\.\/excel$/},args=>/[\\/]lib[\\/]production-preview\.ts$/.test(args.importer)?{path:'client-decoder',namespace:'client-fixture'}:undefined);b.onLoad({filter:/.*/,namespace:'client-fixture'},()=>({contents:"export function parseProductionWorkbook(){if(globalThis.clientProductionFailure)throw Error('Nem található termelési munkalap');return globalThis.clientProductionResult}",loader:'js'}))}}]});const r=spawnSync(process.execPath,[target],{stdio:'inherit'});process.exitCode=r.status??1}finally{rmSync(target,{force:true})}

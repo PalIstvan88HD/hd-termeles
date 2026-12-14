@@ -1,0 +1,8 @@
+# Generált vagy nagy adatállományok – nem formázzuk
+lib/*.json
+lib/fonts/
+vendor/
+drizzle/
+dist/
+node_modules/
+pnpm-lock.yaml

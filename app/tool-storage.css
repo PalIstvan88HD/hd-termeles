@@ -1,0 +1,525 @@
+/* Szerszámraktár: raktár → tárhely nézet, szerszámlista, mozgásnapló */
+.tool-storage {
+  --ts-stored: #1f8a5b;
+  --ts-stored-bg: #e6f5ee;
+  --ts-machine: #1479bb;
+  --ts-machine-bg: #e7f2fa;
+  --ts-repair: #a86a00;
+  --ts-repair-bg: #fdf3df;
+  --ts-out: #6b5aa6;
+  --ts-out-bg: #efecf8;
+  --ts-none: #b04545;
+  --ts-none-bg: #fbecec;
+}
+.ts-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.ts-kpi {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.ts-kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #c9d6e0;
+}
+.ts-kpi-stored::before {
+  background: var(--ts-stored);
+}
+.ts-kpi-machine::before {
+  background: var(--ts-machine);
+}
+.ts-kpi-repair::before {
+  background: var(--ts-repair);
+}
+.ts-kpi-none::before {
+  background: var(--ts-none);
+}
+.ts-kpi > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ts-kpi strong {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+.ts-kpi strong small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.ts-map {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.ts-warehouses ul {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ts-wh {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.ts-wh:hover {
+  border-color: #b9d3e6;
+}
+.ts-wh.active {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1479bb1f;
+}
+.ts-wh > svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.ts-wh > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.ts-wh em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ts-fill {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: #e8eef3;
+  overflow: hidden;
+}
+.ts-fill b {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--blue);
+}
+.ts-inline-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ts-inline-form input,
+.ts-inline-form select {
+  flex: 1;
+  min-width: 140px;
+}
+.ts-actions {
+  display: flex;
+  gap: 8px;
+}
+.ts-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #f6f9fb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.ts-range > strong {
+  width: 100%;
+  font-size: 12px;
+}
+.ts-range label {
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ts-range input {
+  width: 110px;
+}
+.ts-range input.ts-short {
+  width: 80px;
+}
+.ts-range small {
+  align-self: center;
+}
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+.ts-cell {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 4px;
+  align-content: start;
+  min-height: 82px;
+  padding: 9px 10px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px dashed #cdd9e2;
+  background: #fbfdfe;
+  color: var(--ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.ts-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px #1a3d5517;
+}
+.ts-cell.used {
+  border-style: solid;
+  border-color: #a9d9c1;
+  background: var(--ts-stored-bg);
+}
+.ts-cell.full {
+  border-color: #7cc3a0;
+}
+.ts-code {
+  font-weight: 700;
+  font-size: 13px;
+}
+.ts-cap {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ts-chips {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ts-chips i {
+  font-style: normal;
+  font-size: 10.5px;
+  background: #fff;
+  border: 1px solid #b8dcc9;
+  color: #17603f;
+  border-radius: 999px;
+  padding: 1px 7px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-chips em {
+  font-style: normal;
+  font-size: 11px;
+  color: #9aabb8;
+}
+.ts-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.ts-empty h2 {
+  color: var(--ink);
+}
+.ts-empty p {
+  max-width: 460px;
+}
+.ts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ts-search {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #fff;
+  color: var(--muted);
+}
+.ts-search input {
+  border: 0;
+  flex: 1;
+  padding: 9px 0;
+  outline: none;
+}
+.ts-search:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1479bb1f;
+}
+.ts-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ts-status {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ts-stored {
+  color: var(--ts-stored);
+  background: var(--ts-stored-bg);
+}
+.ts-machine {
+  color: var(--ts-machine);
+  background: var(--ts-machine-bg);
+}
+.ts-repair {
+  color: var(--ts-repair);
+  background: var(--ts-repair-bg);
+}
+.ts-out {
+  color: var(--ts-out);
+  background: var(--ts-out-bg);
+}
+.ts-none {
+  color: var(--ts-none);
+  background: var(--ts-none-bg);
+}
+.ts-table td {
+  vertical-align: middle;
+}
+.ts-muted {
+  color: var(--muted);
+}
+.ts-dialog {
+  width: min(620px, calc(100vw - 32px));
+  display: grid;
+  gap: 14px;
+}
+.ts-dialog h3 {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.ts-dialog form {
+  display: grid;
+  gap: 12px;
+}
+.ts-dialog .ts-inline-form {
+  display: flex;
+}
+.ts-inside {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ts-inside li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ts-loc-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ts-wide {
+  grid-column: 1 / -1;
+}
+.ts-status-pick {
+  flex-wrap: wrap;
+}
+.ts-now {
+  font-size: 13px;
+}
+.tool-storage .error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+@media (max-width: 1200px) {
+  .ts-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .ts-map {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .ts-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts-loc-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Termékkörök és összeállítások */
+.ts-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--ts-machine-bg);
+  color: var(--ts-machine);
+}
+.ts-cat-form {
+  background: var(--ts-out-bg);
+  color: var(--ts-out);
+}
+.ts-cat-hand {
+  background: var(--ts-repair-bg);
+  color: var(--ts-repair);
+}
+.tool-storage > .panel > .choice,
+.tool-storage .panel > .choice {
+  margin-bottom: 12px;
+}
+.ts-asm {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.ts-asm-list ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 65vh;
+  overflow: auto;
+}
+.ts-asm-item {
+  width: 100%;
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.ts-asm-item:hover {
+  background: var(--track, #e8eef3);
+}
+.ts-asm-item.active {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+.ts-asm-item span {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-asm-item small.ok {
+  color: var(--ts-stored);
+}
+.ts-asm-item small.warn {
+  color: var(--ts-repair);
+}
+.ts-asm-detail {
+  display: grid;
+  gap: 12px;
+}
+.ts-asm-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.ts-asm-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.ts-asm-ready.ok {
+  color: var(--ts-stored);
+  background: var(--ts-stored-bg);
+}
+.ts-asm-ready.warn {
+  color: var(--ts-repair);
+  background: var(--ts-repair-bg);
+}
+.ts-asm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ts-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fff);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ts-chip b {
+  color: var(--ink);
+}
+.ts-chip i {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ts-out);
+}
+.ts-chip.on {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .ts-asm {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tárhely-matrica nyomtatás: kijelölő sáv és kijelölt csempe */
+.ts-print { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--line, #c9d3dc); border-radius: 10px; }
+.ts-print small { flex-basis: 100%; opacity: 0.75; }
+.ts-print label { display: inline-flex; gap: 6px; align-items: center; }
+.ts-cell.print-on { outline: 3px solid #2f8be6; outline-offset: -3px; }

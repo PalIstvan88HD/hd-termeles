@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {productionTotal,filterProduction,periodRows,chartSeries,rangeCsv,validReportRange,metricAvailable,mergeActuals} from '../lib/report.ts';
+const make=(date,arm,kind,qty)=>({date,arm,kind,qty,product:'',scrap:0});
+const data=[make('2025-12-30','Ferry-1','Kemencébe küldés',1),make('2025-12-30','Ferry-1','Termék',3),make('2025-12-30','Ferry-1','Szerszámcsere',2),make('2025-12-31','Ferry-2','Kemencébe küldés',2),make('2025-12-31','Ferry-2','Termék',4),make('2025-12-31','Ferry-2','Szerszámcsere',1),make('2026-01-01','Orex-3','Kemencébe küldés',1),make('2026-01-01','Orex-3','Termék',2),make('2026-01-01','Orex-3','Szerszámcsere',3),make('2026-01-02','Orex-3','Szerszámcsere',7),make('2026-01-03','Utómunka-1','Szerszámcsere',100)];
+assert.equal(validReportRange('2025-12-30','2026-01-01'),true);
+for(const [a,b] of [['2026-01-02','2025-12-30'],['','2026-01-01'],['2026-02-30','2026-03-01']])assert.equal(validReportRange(a,b),false);
+const range=filterProduction(data,'2025-12-30','2026-01-01');assert.equal(productionTotal(range).changes,6);assert.equal(productionTotal(range).loads,4);assert.equal(productionTotal(range).products,9);
+assert.equal(filterProduction(data,'2026-01-01','2026-01-01').length,3);assert.equal(productionTotal(filterProduction(data,'2025-12-30','2026-01-01','Ferry')).changes,3);assert.equal(productionTotal(filterProduction(data,'2025-12-30','2026-01-01','Ferry','Ferry-1')).changes,2);
+const monthly=periodRows(data,'2025-12-30','2026-01-01','month');assert.deepEqual(monthly.map(m=>m.key),['2025-12','2026-01']);assert.deepEqual(monthly.map(m=>m.changes),[3,3]);assert.equal(monthly[0].from,'2025-12-30');assert.equal(monthly[0].to,'2025-12-31');assert.equal(monthly[1].to,'2026-01-01');assert.ok(monthly.every(m=>m.partial));
+const yearly=periodRows(data,'2025-12-30','2026-01-01','year');assert.deepEqual(yearly.map(m=>m.key),['2025','2026']);assert.deepEqual(yearly.map(m=>m.changes),[3,3]);assert.equal(yearly[0].loads,3);assert.equal(yearly[1].loads,1);
+const years=chartSeries(data,'2025-12-30','2026-01-01','year','changes');assert.deepEqual(years.map(m=>m.value),[3,3]);const pieTotal=years.reduce((n,m)=>n+(m.value??0),0);assert.equal(pieTotal,6);assert.equal(years[0].value/pieTotal,0.5);
+assert.equal(chartSeries(data,'2026-02-01','2026-02-28','month','changes')[0].value,null);const zeros=chartSeries([make('2026-02-01','Ferry-1','Szerszámcsere',0)],'2026-02-01','2026-02-28','month','changes');assert.equal(zeros[0].value,0);assert.equal(metricAvailable(productionTotal([]),'changes'),false);
+assert.deepEqual(periodRows(data,'2026-01-01','2025-01-01'),[]);assert.equal(rangeCsv(data,'2025-12-30','2026-01-01').includes('"Szerszámcsere (alkalom)"'),true);assert.ok(rangeCsv(data,'2025-12-30','2026-01-01').includes('"2025-12";"2025-12-30";"2025-12-31";"Összesen";"";"3";"7";"3"'));
+const history=JSON.parse(fs.readFileSync('lib/history.json','utf8')),seed=JSON.parse(fs.readFileSync('lib/seed.json','utf8'));
+const merged=mergeActuals(history.records,seed.imports);const all=productionTotal(filterProduction(merged,'2025-01-01','2026-11-05'));const months=periodRows(merged,'2025-01-01','2026-11-05','month');const annual=periodRows(merged,'2025-01-01','2026-11-05','year');
+assert.equal(months.length,23);assert.equal(annual.length,2);for(const key of ['loads','products','changes']){assert.equal(months.reduce((n,m)=>n+m[key],0),all[key]);assert.equal(annual.reduce((n,m)=>n+m[key],0),all[key]);assert.equal(chartSeries(merged,'2025-01-01','2026-11-05','year',key).reduce((n,m)=>n+(m.value??0),0),all[key]);}
+console.log('PASS: inclusive date bounds, partial months, year boundaries, invalid dates, machine/arm filters and tool-change quantities.');
+console.log('PASS: missing vs zero, one bar per year, shared bar/pie totals, range CSV and 23-month historical reconciliation.');
+console.log('Historical totals:',JSON.stringify(all));

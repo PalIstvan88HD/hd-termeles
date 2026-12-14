@@ -1,0 +1,1550 @@
+/* GENERÁLT FÁJL – ne szerkeszd kézzel. Forrás: scripts/build-dark-theme.mjs
+   Kézi sötét-téma kiegészítések: app/theme.css */
+/*  forrás: app/globals.css  */
+:root[data-theme='dark'] body {
+    color: var(--ink);
+    background: var(--bg)
+}
+:root[data-theme='dark'] small {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .dot {
+    background: #52cba3
+}
+:root[data-theme='dark'] .topbar {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 86%, transparent)
+}
+:root[data-theme='dark'] .crumb {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .crumb span {
+    color: var(--line-strong)
+}
+:root[data-theme='dark'] .crumb strong {
+    color: var(--ink)
+}
+:root[data-theme='dark'] .topbar-link {
+    color: var(--ink);
+    border-radius: var(--radius-sm)
+}
+:root[data-theme='dark'] .topbar-link:hover {
+    background: var(--surface-2);
+    color: var(--blue)
+}
+:root[data-theme='dark'] .save-indicator {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .date-label {
+    color: var(--muted);
+    border-left: 1px solid var(--line)
+}
+:root[data-theme='dark'] .heading p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .eyebrow {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .button {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .button:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: color-mix(in srgb, var(--blue) 35%, var(--line-strong))
+}
+:root[data-theme='dark'] .button.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff
+}
+:root[data-theme='dark'] .button.primary:hover:not(:disabled) {
+    background: var(--blue-strong);
+    border-color: var(--blue-strong)
+}
+:root[data-theme='dark'] .button.ghost {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .button.ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .button.danger {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, var(--line-strong))
+}
+:root[data-theme='dark'] .button.danger:hover:not(:disabled) {
+    background: var(--danger-soft)
+}
+:root[data-theme='dark'] .icon-button {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .icon-button:hover:not(:disabled) {
+    background: var(--surface-2)
+}
+:root[data-theme='dark'] .text-button {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .danger {
+    color: var(--danger)
+}
+:root[data-theme='dark'] .filters {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius)
+}
+:root[data-theme='dark'] .filter-label {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .filter-info {
+    color: var(--muted)
+}
+:root[data-theme='dark'] input, :root[data-theme='dark'] select, :root[data-theme='dark'] textarea {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink)
+}
+:root[data-theme='dark'] input:focus, :root[data-theme='dark'] select:focus, :root[data-theme='dark'] textarea:focus {
+    border-color: var(--blue)
+}
+:root[data-theme='dark'] .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius)
+}
+:root[data-theme='dark'] .stat-top {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .stat-icon {
+    background: var(--pale);
+    border-radius: var(--radius-sm);
+    color: var(--blue)
+}
+:root[data-theme='dark'] .stat p, :root[data-theme='dark'] .stat-sub {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .stat-goto {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .stat-link:hover {
+    border-color: color-mix(in srgb, var(--blue) 45%, var(--line))
+}
+:root[data-theme='dark'] .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius)
+}
+:root[data-theme='dark'] .panel-head p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .blue {
+    background: var(--pale);
+    color: var(--blue)
+}
+:root[data-theme='dark'] .green {
+    background: var(--ok-soft);
+    color: var(--ok)
+}
+:root[data-theme='dark'] .neutral {
+    background: var(--surface-2);
+    color: var(--muted)
+}
+:root[data-theme='dark'] .legend {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .legend i {
+    background: var(--blue)
+}
+:root[data-theme='dark'] .legend .yellow {
+    background: #e9b83c
+}
+:root[data-theme='dark'] th {
+    color: var(--muted);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line)
+}
+:root[data-theme='dark'] td {
+    border-bottom: 1px solid var(--line)
+}
+:root[data-theme='dark'] tbody tr:hover {
+    background: color-mix(in srgb, var(--blue) 5%, transparent)
+}
+:root[data-theme='dark'] .shape {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .total-row {
+    background: var(--surface-2)
+}
+:root[data-theme='dark'] .next-week {
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--line));
+    border-radius: var(--radius)
+}
+:root[data-theme='dark'] .next-icon {
+    background: var(--surface);
+    color: var(--blue);
+    border-radius: var(--radius-sm)
+}
+:root[data-theme='dark'] .next-week p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .footnote {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .week-toolbar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius)
+}
+:root[data-theme='dark'] .planner-wrap {
+    border: 1px solid var(--line);
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .corner {
+    color: var(--muted);
+    background: hsl(204 25% 12.7%);
+    border-right: 1px solid var(--line)
+}
+:root[data-theme='dark'] .day-header {
+    background: hsl(204 25% 12.7%);
+    border-right: 1px solid var(--line)
+}
+:root[data-theme='dark'] .day-header span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .arm-label {
+    border-right: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    background: hsl(210 28% 11.6%)
+}
+:root[data-theme='dark'] .arm-label span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .plan-cell {
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line)
+}
+:root[data-theme='dark'] .weekend {
+    background: hsl(200 18% 12.4%)
+}
+:root[data-theme='dark'] .plan-tile {
+    border: 1px solid hsl(205 33% 17.9%);
+    border-left: 3px solid #4fa3d4;
+    background: hsl(205 37% 13.8%)
+}
+:root[data-theme='dark'] .plan-tile > span {
+    color: hsl(205 18% 59.2%)
+}
+:root[data-theme='dark'] .plan-tile.change {
+    background: hsl(47 40% 16.0%);
+    border-color: hsl(49 40% 25.7%);
+    border-left: 3px solid #e9ba35
+}
+:root[data-theme='dark'] .add-cell {
+    color: #97a8b4
+}
+:root[data-theme='dark'] .add-cell:hover {
+    background: hsl(203 31% 14.6%);
+    color: var(--blue)
+}
+:root[data-theme='dark'] .notice {
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    color: color-mix(in srgb, var(--warn) 80%, var(--ink));
+    border-radius: var(--radius-sm)
+}
+:root[data-theme='dark'] .error {
+    background: var(--danger-soft);
+    border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+    color: var(--danger);
+    border-radius: var(--radius-sm)
+}
+:root[data-theme='dark'] .machine-setting {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .arm-chip {
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .audit-list > div {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .audit-dot {
+    background: #79aeca
+}
+:root[data-theme='dark'] .muted {
+    color: var(--muted)
+}
+:root[data-theme='dark'] footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted)
+}
+:root[data-theme='dark'] .modal-backdrop {
+    background: #0b203c80
+}
+:root[data-theme='dark'] .modal {
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius)
+}
+:root[data-theme='dark'] .field > span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .check-field {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm)
+}
+:root[data-theme='dark'] .modal-actions {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .toast {
+    background: #17513f;
+    color: white;
+    border-radius: var(--radius-sm)
+}
+:root[data-theme='dark'] .loading {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .loading p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .empty {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .workforce-summary span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .changed-label {
+    color: hsl(33 70% 71.0%) !important
+}
+:root[data-theme='dark'] .report-titlebar {
+    background: #102c43;
+    color: #fff
+}
+:root[data-theme='dark'] .report-titlebar img {
+    border-right: 1px solid #496176
+}
+:root[data-theme='dark'] .report-titlebar > div > span {
+    color: #a3c3d9
+}
+:root[data-theme='dark'] .report-titlebar p {
+    color: #b7ccdb
+}
+:root[data-theme='dark'] .machine-subtotal {
+    background: hsl(205 30% 14.5%);
+    color: hsl(203 56% 73.3%)
+}
+:root[data-theme='dark'] .machine-subtotal td {
+    border-top: 1px solid hsl(204 25% 19.6%)
+}
+:root[data-theme='dark'] .report-local-controls > label {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .employee-section {
+    border-bottom: 1px solid var(--line)
+}
+:root[data-theme='dark'] .employee-section-heading p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .employee-filters > label {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .employee-day-summary > div {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .employee-day-summary span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .employee-day-summary svg {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .employee-avatar {
+    background: hsl(203 33% 17.3%);
+    color: hsl(204 49% 64.7%)
+}
+:root[data-theme='dark'] .employee-detail {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .employee-detail summary:hover {
+    background: hsl(206 35% 12.7%)
+}
+:root[data-theme='dark'] .employee-detail-name > span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .employee-detail-count span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .employee-detail-arrow {
+    color: hsl(205 20% 56.5%)
+}
+:root[data-theme='dark'] .employee-detail[open] summary {
+    border-bottom: 1px solid var(--line);
+    background: hsl(206 35% 12.7%)
+}
+:root[data-theme='dark'] .photo-success {
+    background: hsl(145 22% 15.7%);
+    color: hsl(148 39% 71.7%)
+}
+:root[data-theme='dark'] .employee-photo-list {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .employee-photo-choice {
+    border: 1px solid var(--line);
+    background: hsl(207 15% 11.0%);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .employee-photo-choice > svg {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .employee-photo-choice.selected {
+    border-color: #8cbada;
+    background: hsl(204 40% 14.0%)
+}
+:root[data-theme='dark'] .norm-reference {
+    background: hsl(206 34% 15.1%);
+    border: 1px solid hsl(204 25% 19.6%);
+    color: hsl(205 33% 66.7%)
+}
+:root[data-theme='dark'] .norm-reference > svg {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .norm-reference > span {
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .target-status {
+    background: hsl(206 13% 15.5%);
+    color: hsl(203 15% 61.0%)
+}
+:root[data-theme='dark'] .target-status-met {
+    background: hsl(139 23% 17.0%);
+    color: hsl(146 50% 74.7%)
+}
+:root[data-theme='dark'] .target-status-below {
+    background: hsl(39 40% 17.7%);
+    color: hsl(37 70% 71.3%)
+}
+:root[data-theme='dark'] .target-status-partial {
+    background: hsl(39 40% 16.0%);
+    color: hsl(39 59% 67.7%)
+}
+:root[data-theme='dark'] .target-detail-tools {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .target-arms {
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .target-arms legend {
+    color: hsl(207 19% 63.2%)
+}
+:root[data-theme='dark'] .target-arms p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .target-formula {
+    background: hsl(206 35% 14.5%);
+    color: hsl(205 47% 66.7%)
+}
+:root[data-theme='dark'] .target-final input {
+    color: hsl(202 70% 70.2%)
+}
+:root[data-theme='dark'] .target-manual-note {
+    color: hsl(40 46% 68.2%)
+}
+:root[data-theme='dark'] .target-history {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .saved-target-notes {
+    border-top: 1px solid var(--line);
+    color: var(--muted)
+}
+:root[data-theme='dark'] .overview-section {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .overview-section > h2 > button {
+    background: hsl(207 15% 11.0%);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .overview-section > h2 > button:hover {
+    background: hsl(206 35% 12.7%)
+}
+:root[data-theme='dark'] .overview-section > h2 > button > svg {
+    color: hsl(205 33% 56.2%)
+}
+:root[data-theme='dark'] .norm-reference-fold {
+    border: 1px solid var(--line);
+    background: hsl(210 28% 12.3%)
+}
+:root[data-theme='dark'] .norm-reference-fold > summary {
+    color: hsl(206 24% 62.0%)
+}
+:root[data-theme='dark'] .roster-assignment-summary {
+    background: hsl(204 39% 14.3%);
+    border: 1px solid hsl(205 29% 18.8%)
+}
+:root[data-theme='dark'] .roster-assignment-summary > span {
+    color: hsl(205 30% 60.8%)
+}
+:root[data-theme='dark'] .employee-detail-name > .roster-planned-label {
+    color: hsl(205 50% 65.3%)
+}
+:root[data-theme='dark'] .employee-detail-name > .roster-conflict-label {
+    color: hsl(35 66% 67.8%)
+}
+:root[data-theme='dark'] .product-selected {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(207 18% 20.6%);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .product-search-panel {
+    border: 1px solid hsl(207 18% 20.6%);
+    background: hsl(206 35% 12.7%)
+}
+:root[data-theme='dark'] .product-search-panel > p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .product-results > button {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(205 20% 19.0%)
+}
+:root[data-theme='dark'] .product-results > button:hover, :root[data-theme='dark'] .product-results > button:focus-visible {
+    border-color: #1479bb;
+    background: hsl(203 40% 14.8%);
+    outline: 2px solid #1479bb
+}
+:root[data-theme='dark'] .product-results small {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .catalog-tool-links {
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .catalog-files > div {
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .catalog-files a {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .catalog-files img {
+    background: hsl(200 18% 13.8%)
+}
+:root[data-theme='dark'] .catalog-files small {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .catalog-preview {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .plan-tile .tile-mold {
+    color: hsl(206 24% 64.2%)
+}
+:root[data-theme='dark'] .plan-remove {
+    border: 1px solid hsl(0 17% 25.4%);
+    background: hsl(207 15% 11.0%);
+    color: hsl(0 47% 61.3%)
+}
+:root[data-theme='dark'] .plan-remove:hover {
+    background: hsl(0 40% 14.3%);
+    border-color: #bd5a5a
+}
+:root[data-theme='dark'] .plan-remove:focus-visible {
+    outline: 2px solid #1479bb
+}
+:root[data-theme='dark'] .arm-extra-row {
+    background: hsl(206 26% 13.4%)
+}
+:root[data-theme='dark'] .arm-extra-row strong {
+    color: hsl(204 11% 57.8%)
+}
+:root[data-theme='dark'] .arm-add-label {
+    background: hsl(210 28% 11.6%);
+    border-right: 1px solid var(--line)
+}
+:root[data-theme='dark'] .add-arm-row {
+    border: 1px dashed hsl(205 22% 27.5%);
+    background: hsl(207 15% 11.0%);
+    color: hsl(205 48% 66.2%)
+}
+:root[data-theme='dark'] .add-arm-row:hover {
+    background: hsl(203 31% 14.6%)
+}
+:root[data-theme='dark'] .arm-add-hint {
+    color: hsl(204 11% 57.8%);
+    background: hsl(210 28% 11.6%);
+    border-right: 1px solid var(--line)
+}
+:root[data-theme='dark'] .release-panel > summary {
+    background: hsl(206 35% 14.5%)
+}
+:root[data-theme='dark'] .release-panel > summary strong {
+    color: hsl(203 56% 73.3%)
+}
+:root[data-theme='dark'] .release-panel > summary small {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .release-body > p {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .release-print-controls {
+    border-bottom: 1px solid var(--line)
+}
+:root[data-theme='dark'] .release-list > div {
+    border-top: 1px solid var(--line)
+}
+:root[data-theme='dark'] .release-list small {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .release-list .release-error {
+    color: hsl(16 58% 65.7%)
+}
+:root[data-theme='dark'] .tile-change-check {
+    color: hsl(205 21% 65.5%);
+    background: hsl(207 15% 11.0% / 0.851);
+    border: 1px solid hsl(205 15% 20.9%)
+}
+:root[data-theme='dark'] .plan-tile-wrap.change .tile-change-check {
+    background: hsl(49 40% 23.5%);
+    color: hsl(45 70% 78.2%);
+    border-color: #dfca7b
+}
+:root[data-theme='dark'] .plan-drop-target {
+    outline: 2px dashed #1479bb;
+    background: hsl(205 40% 17.1%) !important
+}
+:root[data-theme='dark'] .plan-drop-target .add-cell {
+    color: hsl(204 70% 65.5%)
+}
+:root[data-theme='dark'] .plan-hover-card {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(205 24% 25.5%);
+    color: hsl(205 44% 81.0%)
+}
+:root[data-theme='dark'] .plan-hover-card header small {
+    color: hsl(207 17% 58.2%)
+}
+:root[data-theme='dark'] .plan-hover-card > img {
+    background: hsl(206 26% 13.4%)
+}
+:root[data-theme='dark'] .plan-hover-no-image {
+    background: hsl(204 25% 14.5%);
+    color: hsl(207 13% 55.8%)
+}
+:root[data-theme='dark'] .plan-hover-card dl > div {
+    border-bottom: 1px solid hsl(205 16% 17.6%)
+}
+:root[data-theme='dark'] .plan-hover-card dt {
+    color: hsl(206 18% 60.7%)
+}
+:root[data-theme='dark'] .plan-hover-card > p {
+    color: hsl(207 12% 52.5%)
+}
+:root[data-theme='dark'] .tile-qty-value {
+    color: hsl(206 24% 64.2%)
+}
+:root[data-theme='dark'] .tile-qty-value:hover, :root[data-theme='dark'] .tile-qty-value:focus-visible {
+    background: hsl(207 15% 11.0%);
+    border-color: #75a5c7
+}
+:root[data-theme='dark'] .tile-qty-controls {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid #87b3d0
+}
+:root[data-theme='dark'] .tile-qty-controls input {
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .tile-qty-controls button {
+    background: hsl(203 35% 16.2%);
+    color: hsl(203 56% 73.3%)
+}
+:root[data-theme='dark'] .tile-qty-controls button:last-child {
+    background: hsl(210 8% 15.1%);
+    color: hsl(203 11% 59.0%)
+}
+:root[data-theme='dark'] .tile-qty small {
+    background: hsl(13 40% 14.0%);
+    color: hsl(11 60% 66.5%)
+}
+:root[data-theme='dark'] .tile-qty.editing:has(small) {
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .clear-week-confirm {
+    background: #a73535 !important;
+    color: #fff !important;
+    border-color: #a73535 !important
+}
+:root[data-theme='dark'] .clear-week-confirm:hover {
+    background: #892727 !important
+}
+:root[data-theme='dark'] .plan-tile.change.prepared {
+    background: hsl(137 25% 17.3%);
+    border-color: hsl(135 24% 26.5%);
+    border-left-color: #39985a
+}
+:root[data-theme='dark'] .plan-tile-wrap.change.prepared .tile-change-check {
+    background: hsl(138 24% 20.6%);
+    color: hsl(140 48% 76.5%);
+    border-color: hsl(137 23% 31.0%)
+}
+:root[data-theme='dark'] .plan-tile.change.prepared > span, :root[data-theme='dark'] .plan-tile.change.prepared .tile-side, :root[data-theme='dark'] .plan-tile.change.prepared .tile-mold {
+    color: hsl(139 33% 71.8%)
+}
+:root[data-theme='dark'] .legend .green-prep {
+    background: #65b57c
+}
+:root[data-theme='dark'] .scope-clear {
+    border: 1px solid hsl(0 19% 20.6%);
+    background: hsl(207 15% 11.0%);
+    color: hsl(0 45% 62.2%)
+}
+:root[data-theme='dark'] .scope-clear:hover {
+    background: hsl(0 40% 14.6%);
+    border-color: #b55e5e
+}
+:root[data-theme='dark'] .scope-clear:focus-visible {
+    outline: 2px solid #1479bb
+}
+:root[data-theme='dark'] .plan-day-picker {
+    border: 1px solid hsl(204 22% 22.6%);
+    background: hsl(204 25% 12.7%)
+}
+:root[data-theme='dark'] .plan-day-picker legend {
+    color: hsl(205 24% 62.5%)
+}
+:root[data-theme='dark'] .plan-day-buttons button {
+    border: 1px solid hsl(206 20% 22.9%);
+    background: hsl(207 15% 11.0%);
+    color: hsl(206 19% 60.0%)
+}
+:root[data-theme='dark'] .plan-day-buttons .selected {
+    background: #1479bb;
+    border-color: #1479bb;
+    color: #fff
+}
+:root[data-theme='dark'] .plan-day-buttons button:hover {
+    border-color: #1479bb
+}
+:root[data-theme='dark'] .plan-day-buttons button:focus-visible {
+    outline: 2px solid #1479bb
+}
+:root[data-theme='dark'] .plan-day-picker p {
+    color: hsl(204 17% 58.0%)
+}
+:root[data-theme='dark'] .plan-day-picker .plan-day-overwrite {
+    background: hsl(41 40% 18.5%);
+    color: hsl(39 70% 74.0%)
+}
+:root[data-theme='dark'] .plan-batch-summary {
+    border: 1px solid hsl(204 26% 26.7%);
+    background: hsl(203 40% 14.8%);
+    color: hsl(203 56% 73.3%)
+}
+:root[data-theme='dark'] .mrp-import-card {
+    border: 1px solid hsl(207 20% 19.8%);
+    background: hsl(204 31% 12.4%)
+}
+:root[data-theme='dark'] .mrp-import-card p {
+    color: hsl(206 17% 57.7%)
+}
+:root[data-theme='dark'] .mrp-preview {
+    background: hsl(200 28% 12.9%);
+    border: 1px solid #b6cfdf
+}
+:root[data-theme='dark'] .shift-calendar-note {
+    background: hsl(205 28% 14.8%);
+    border: 1px solid hsl(206 22% 19.9%)
+}
+:root[data-theme='dark'] .shift-calendar-note small {
+    color: hsl(39 62% 68.5%)
+}
+:root[data-theme='dark'] .shift-calendar-note a {
+    color: hsl(204 70% 65.5%)
+}
+:root[data-theme='dark'] .shift-tile-remove {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(0 20% 22.0%);
+    color: hsl(0 39% 61.2%)
+}
+:root[data-theme='dark'] .machine-history {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(206 16% 19.5%)
+}
+:root[data-theme='dark'] .machine-history > summary {
+    color: hsl(205 49% 76.5%)
+}
+:root[data-theme='dark'] .machine-history thead th {
+    background: hsl(207 24% 14.9%)
+}
+:root[data-theme='dark'] .machine-month {
+    background: hsl(206 23% 13.7%)
+}
+:root[data-theme='dark'] .material-import .panel-head p {
+    color: hsl(206 16% 57.3%)
+}
+:root[data-theme='dark'] .material-batch {
+    border-bottom: 1px solid hsl(206 18% 17.9%)
+}
+:root[data-theme='dark'] .import-section > summary {
+    color: hsl(202 53% 82.2%)
+}
+:root[data-theme='dark'] .import-section > summary small {
+    color: hsl(204 18% 59.2%)
+}
+:root[data-theme='dark'] .import-section-body {
+    border-top: 1px solid hsl(205 20% 19.0%)
+}
+:root[data-theme='dark'] .import-section > summary:focus-visible {
+    outline: 2px solid #1479bb
+}
+:root[data-theme='dark'] .import-success {
+    border: 1px solid #91cfa9;
+    background: hsl(141 28% 15.4%);
+    color: hsl(143 58% 80.2%)
+}
+:root[data-theme='dark'] .import-success small {
+    color: hsl(139 38% 72.2%)
+}
+:root[data-theme='dark'] .import-success .icon-button {
+    color: hsl(143 58% 80.2%)
+}
+:root[data-theme='dark'] .preparation-done {
+    background: #238149;
+    border-color: #238149;
+    color: white
+}
+:root[data-theme='dark'] .preparation-done:hover {
+    background: #186438;
+    color: white
+}
+:root[data-theme='dark'] .preparation-table tr.preparation-ready > td {
+    background: hsl(131 24% 14.9%)
+}
+:root[data-theme='dark'] .preparation-ready-label {
+    color: hsl(141 51% 77.0%)
+}
+:root[data-theme='dark'] .period-picker {
+    background: hsl(207 33% 13.4%);
+    border: 1px solid hsl(205 25% 20.1%)
+}
+:root[data-theme='dark'] .period-picker > p {
+    color: hsl(204 20% 60.2%)
+}
+:root[data-theme='dark'] .period-choices label {
+    border: 1px solid hsl(207 22% 21.8%);
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .period-choices label.selected {
+    background: hsl(207 40% 16.5%);
+    border-color: #2275b7
+}
+:root[data-theme='dark'] .difference-up {
+    color: hsl(207 70% 67.7%)
+}
+:root[data-theme='dark'] .difference-down {
+    color: hsl(31 70% 65.3%)
+}
+:root[data-theme='dark'] .comparison-coverage {
+    color: hsl(203 19% 60.7%)
+}
+:root[data-theme='dark'] .trend-kpis > div {
+    border: 1px solid hsl(205 20% 19.3%);
+    background: hsl(204 25% 12.7%)
+}
+:root[data-theme='dark'] .trend-kpis span {
+    color: hsl(203 19% 60.7%)
+}
+:root[data-theme='dark'] .trend-kpis strong {
+    color: hsl(202 53% 82.2%)
+}
+:root[data-theme='dark'] .trend-kpis small {
+    color: hsl(203 19% 60.7%)
+}
+:root[data-theme='dark'] .trend-bar-column {
+    color: hsl(204 26% 67.2%)
+}
+:root[data-theme='dark'] .trend-bar-space {
+    border-bottom: 1px solid hsl(207 18% 19.5%)
+}
+:root[data-theme='dark'] .rank-number {
+    color: hsl(204 17% 50.8%)
+}
+:root[data-theme='dark'] .rank-track {
+    background: hsl(210 21% 15.1%)
+}
+:root[data-theme='dark'] .production-forecast > details {
+    border-top: 1px solid hsl(207 20% 18.8%)
+}
+:root[data-theme='dark'] .production-forecast > details > summary {
+    color: hsl(204 46% 75.5%)
+}
+:root[data-theme='dark'] .production-forecast .panel-head h2 {
+    color: hsl(202 53% 82.2%)
+}
+:root[data-theme='dark'] .employee-remove {
+    color: #8b9fab
+}
+:root[data-theme='dark'] .employee-remove:hover {
+    background: hsl(357 40% 14.5%);
+    color: hsl(357 54% 62.3%)
+}
+:root[data-theme='dark'] .employee-remove:focus-visible {
+    outline: 2px solid #2275b7
+}
+:root[data-theme='dark'] .mrp-backlog-import {
+    border: 1px solid hsl(206 25% 21.4%);
+    background: hsl(210 40% 12.3%)
+}
+:root[data-theme='dark'] .mrp-backlog-import .panel-head h3 {
+    color: hsl(202 53% 82.2%)
+}
+:root[data-theme='dark'] .mrp-backlog-import .mrp-preview {
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .mrp-backlog-import input[type='number'] {
+    border: 1px solid #b8cedf
+}
+:root[data-theme='dark'] .import-card-status {
+    color: hsl(141 42% 76.8%) !important
+}
+:root[data-theme='dark'] .import-card-status.has-error {
+    color: hsl(8 51% 64.2%) !important
+}
+:root[data-theme='dark'] .import-preview > summary {
+    color: hsl(204 52% 75.7%)
+}
+:root[data-theme='dark'] .import-preview-body {
+    border-top: 1px solid hsl(205 22% 19.8%)
+}
+:root[data-theme='dark'] .mrp-backlog-import.is-import-saved:not(.mrp-import-card) {
+    background: hsl(137 23% 16.3%);
+    border-color: #92cba7
+}
+:root[data-theme='dark'] .employee-profile-form {
+    background: hsl(207 33% 13.4%);
+    border: 1px solid hsl(205 25% 20.1%)
+}
+:root[data-theme='dark'] .employee-photo-choice small {
+    color: hsl(206 20% 59.8%)
+}
+:root[data-theme='dark'] .sales-report {
+    background: linear-gradient(135deg, hsl(207 15% 11.0%) 65%, hsl(204 31% 13.8%));
+    border: 1px solid hsl(204 21% 19.2%)
+}
+:root[data-theme='dark'] .sales-report h2 {
+    color: hsl(202 57% 83.0%)
+}
+:root[data-theme='dark'] .sales-report-head p {
+    color: hsl(204 16% 57.0%)
+}
+:root[data-theme='dark'] .sales-controls label, :root[data-theme='dark'] .sales-chart-controls label {
+    color: hsl(204 19% 60.5%)
+}
+:root[data-theme='dark'] .sales-controls input, :root[data-theme='dark'] .sales-chart-controls input, :root[data-theme='dark'] .sales-chart-controls select {
+    border: 1px solid hsl(205 20% 20.7%);
+    background: hsl(207 15% 11.0%);
+    color: hsl(202 44% 78.2%)
+}
+:root[data-theme='dark'] .sales-period {
+    background: hsl(202 24% 14.9%);
+    color: hsl(204 21% 62.7%)
+}
+:root[data-theme='dark'] .sales-kpis > div {
+    border: 1px solid hsl(203 19% 19.2%);
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .sales-kpis span {
+    color: hsl(206 17% 56.3%)
+}
+:root[data-theme='dark'] .sales-kpis strong {
+    color: hsl(202 53% 81.7%)
+}
+:root[data-theme='dark'] .sales-kpis small {
+    color: hsl(206 16% 52.2%)
+}
+:root[data-theme='dark'] .sales-chart-scroll {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(204 18% 18.1%)
+}
+:root[data-theme='dark'] .sales-chart-row:focus > rect, :root[data-theme='dark'] .sales-chart-row:hover > rect {
+    stroke: #46a0bc
+}
+:root[data-theme='dark'] .sales-chart-note {
+    color: hsl(206 10% 54.8%)
+}
+:root[data-theme='dark'] .sales-focus {
+    border-left: 3px solid #2b94a6;
+    background: hsl(193 28% 15.4%);
+    color: hsl(200 45% 75.7%)
+}
+:root[data-theme='dark'] .sales-table td small {
+    color: hsl(203 16% 52.3%)
+}
+:root[data-theme='dark'] .sales-table .sales-selected {
+    background: hsl(200 39% 14.3%)
+}
+:root[data-theme='dark'] .sales-definitions {
+    border-top: 1px solid hsl(203 18% 19.5%);
+    color: hsl(205 15% 56.3%)
+}
+:root[data-theme='dark'] .sales-definitions summary {
+    color: hsl(201 31% 65.8%)
+}
+:root[data-theme='dark'] .employee-add-tile {
+    border: 2px dashed #9ec5da;
+    background: hsl(202 36% 13.7%);
+    color: hsl(199 54% 62.5%)
+}
+:root[data-theme='dark'] .employee-add-tile:hover {
+    background: hsl(201 40% 15.9%);
+    border-color: #3889b3
+}
+:root[data-theme='dark'] .employee-add-tile span {
+    color: hsl(202 23% 52.0%)
+}
+:root[data-theme='dark'] .employee-add-tile:focus-visible {
+    outline: 3px solid #3889b3
+}
+:root[data-theme='dark'] .job-role-list > div {
+    border: 1px solid hsl(205 20% 19.0%)
+}
+:root[data-theme='dark'] .job-role-list small {
+    color: hsl(203 18% 52.2%)
+}
+:root[data-theme='dark'] .organization-scroll {
+    background: hsl(200 28% 12.9%);
+    border: 1px solid hsl(203 20% 17.9%)
+}
+:root[data-theme='dark'] .saved-recipient-picker {
+    border: 1px solid hsl(205 22% 19.8%)
+}
+:root[data-theme='dark'] .saved-recipient-picker legend {
+    color: hsl(202 28% 62.0%)
+}
+:root[data-theme='dark'] .saved-recipient-picker small {
+    color: hsl(202 16% 50.8%)
+}
+:root[data-theme='dark'] .settings-section > summary {
+    color: hsl(202 48% 79.3%)
+}
+:root[data-theme='dark'] .settings-section > summary small {
+    color: hsl(205 19% 51.8%)
+}
+:root[data-theme='dark'] .settings-section > summary:focus-visible {
+    outline: 2px solid #3283ac
+}
+:root[data-theme='dark'] .shift-group-manager table select {
+    border: 1px solid hsl(203 21% 22.8%);
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .shift-group-week {
+    color: hsl(203 27% 64.7%);
+    background: hsl(203 31% 14.6%)
+}
+:root[data-theme='dark'] .employee-group-column {
+    border: 1px solid hsl(205 20% 20.4%);
+    border-top: 4px solid hsl(202 16% 41.0%);
+    background: hsl(204 25% 12.7%)
+}
+:root[data-theme='dark'] .employee-group-column.group-A {
+    border-top-color: #33a780;
+    background: hsl(156 28% 14.1%)
+}
+:root[data-theme='dark'] .employee-group-column.group-B {
+    border-top-color: #9474cc;
+    background: hsl(267 33% 13.4%)
+}
+:root[data-theme='dark'] .employee-group-column.group-C {
+    border-top-color: #dba534;
+    background: hsl(40 40% 13.4%)
+}
+:root[data-theme='dark'] .employee-group-column.group-D {
+    border-top-color: #d0668a;
+    background: hsl(342 39% 13.2%)
+}
+:root[data-theme='dark'] .employee-group-column.drag-over {
+    outline: 3px solid #2584af;
+    background: hsl(201 40% 15.5%)
+}
+:root[data-theme='dark'] .employee-group-column h4 small {
+    color: hsl(203 17% 55.3%)
+}
+:root[data-theme='dark'] .employee-group-tile {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(203 21% 21.0%)
+}
+:root[data-theme='dark'] .employee-group-tile small {
+    color: hsl(202 19% 53.2%)
+}
+:root[data-theme='dark'] .employee-group-tile svg {
+    color: #8fa9b8
+}
+:root[data-theme='dark'] .employee-group-tile select {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(205 19% 19.6%)
+}
+:root[data-theme='dark'] .group-drop-hint {
+    color: hsl(205 17% 49.3%)
+}
+:root[data-theme='dark'] .team-bar-row small {
+    color: hsl(204 19% 52.8%)
+}
+:root[data-theme='dark'] .team-bar-track {
+    background: hsl(204 25% 16.2%)
+}
+:root[data-theme='dark'] .team-bar-track i {
+    background: linear-gradient(90deg, #1f719c, #39b795)
+}
+:root[data-theme='dark'] .team-bar-track span {
+    color: hsl(200 68% 83.5%)
+}
+:root[data-theme='dark'] .team-bar-track b {
+    background: #cf9130
+}
+:root[data-theme='dark'] .norm-met {
+    color: hsl(158 68% 73.8%)
+}
+:root[data-theme='dark'] .norm-pending {
+    color: hsl(38 39% 65.8%)
+}
+:root[data-theme='dark'] .performance-metrics > div {
+    background: hsl(204 28% 14.1%);
+    border: 1px solid hsl(203 24% 19.3%)
+}
+:root[data-theme='dark'] .performance-metrics span {
+    color: hsl(202 17% 58.0%)
+}
+:root[data-theme='dark'] .performance-metrics strong {
+    color: hsl(201 60% 81.0%)
+}
+:root[data-theme='dark'] .panel table td > small {
+    color: hsl(202 19% 52.7%)
+}
+:root[data-theme='dark'] .section-icon {
+    background: hsl(202 34% 15.1%);
+    color: hsl(198 61% 65.8%)
+}
+:root[data-theme='dark'] .team-members-equation {
+    background: hsl(202 36% 13.7%)
+}
+:root[data-theme='dark'] .team-members-equation span {
+    color: hsl(202 20% 58.5%)
+}
+:root[data-theme='dark'] .team-members-equation strong {
+    color: hsl(203 48% 76.2%)
+}
+:root[data-theme='dark'] .team-source-breakdown > section {
+    border-top: 1px solid hsl(199 20% 19.3%)
+}
+:root[data-theme='dark'] .catalog-thumbnail {
+    border: 1px solid hsl(203 21% 20.3%);
+    background: hsl(200 26% 14.0%);
+    color: #85a3b5
+}
+:root[data-theme='dark'] .catalog-thumbnail:hover {
+    border-color: #2882a8;
+    background: hsl(201 38% 16.2%)
+}
+:root[data-theme='dark'] .metric-chart-card {
+    border: 1px solid hsl(203 19% 19.2%);
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .metric-chart-card > header {
+    border-bottom: 1px solid hsl(200 18% 15.2%)
+}
+:root[data-theme='dark'] .metric-chart-card h3 {
+    color: hsl(201 37% 72.5%)
+}
+:root[data-theme='dark'] .metric-chart-card header span {
+    color: #8b9eaa
+}
+:root[data-theme='dark'] .metric-readout {
+    background: hsl(203 31% 14.6%)
+}
+:root[data-theme='dark'] .metric-readout > strong {
+    color: hsl(205 35% 73.5%)
+}
+:root[data-theme='dark'] .metric-readout > span {
+    color: hsl(201 18% 53.0%)
+}
+:root[data-theme='dark'] .metric-readout b {
+    color: hsl(200 46% 77.2%)
+}
+:root[data-theme='dark'] .chart-options {
+    color: hsl(202 20% 57.8%)
+}
+:root[data-theme='dark'] .monthly-report .panel-head p {
+    color: hsl(201 19% 49.3%)
+}
+:root[data-theme='dark'] .material-stock-stat .material-stock-sub {
+    color: hsl(204 17% 57.2%)
+}
+:root[data-theme='dark'] .material-stock-link {
+    color: hsl(198 47% 64.3%)
+}
+:root[data-theme='dark'] .material-stock-stat:hover {
+    border-color: #72b3cc
+}
+:root[data-theme='dark'] .material-stock-stat:focus-visible {
+    outline: 3px solid #8bc3dc
+}
+:root[data-theme='dark'] .inventory-filters label {
+    color: hsl(202 17% 57.7%)
+}
+:root[data-theme='dark'] .inventory-total-chips strong {
+    background: hsl(194 31% 14.6%);
+    color: hsl(195 56% 71.2%)
+}
+:root[data-theme='dark'] .inventory-import-options summary, :root[data-theme='dark'] .inventory-unclassified summary {
+    color: hsl(200 29% 62.5%)
+}
+:root[data-theme='dark'] .inventory-manager .table-wrap thead th {
+    background: hsl(200 22% 14.6%)
+}
+:root[data-theme='dark'] .material-stock-black {
+    border-top: 4px solid #263442
+}
+:root[data-theme='dark'] .material-stock-white {
+    border-top: 4px solid hsl(207 11% 26.4%)
+}
+:root[data-theme='dark'] .material-stock-color {
+    border-image: linear-gradient(90deg, #168baf, #32a66c, #edb12e, #db638d) 1
+}
+:root[data-theme='dark'] .material-stock-black .stat-icon {
+    background: hsl(202 12% 17.0%);
+    color: hsl(210 27% 82.7%)
+}
+:root[data-theme='dark'] .material-stock-white .stat-icon {
+    background: hsl(210 14% 12.3%);
+    color: hsl(204 17% 61.7%)
+}
+:root[data-theme='dark'] .material-stock-color .stat-icon {
+    background: hsl(168 21% 15.1%);
+    color: hsl(170 57% 71.0%)
+}
+:root[data-theme='dark'] .pinned-chart-axis {
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .pinned-chart-tick {
+    color: hsl(206 16% 55.7%)
+}
+:root[data-theme='dark'] .casting-list > summary {
+    background: hsl(205 30% 14.5%)
+}
+:root[data-theme='dark'] .casting-list > summary span {
+    color: hsl(205 19% 60.3%)
+}
+:root[data-theme='dark'] .casting-list-toolbar p {
+    color: hsl(204 15% 58.2%)
+}
+:root[data-theme='dark'] .casting-list-search > span {
+    color: hsl(205 19% 60.3%)
+}
+:root[data-theme='dark'] .casting-list .table-wrap {
+    border: 1px solid hsl(205 20% 19.0%)
+}
+:root[data-theme='dark'] .casting-list th {
+    background: hsl(202 24% 14.9%)
+}
+:root[data-theme='dark'] .casting-list td {
+    border-bottom: 1px solid hsl(204 18% 18.1%);
+    background: hsl(207 15% 11.0%)
+}
+:root[data-theme='dark'] .casting-list .casting-row-planned > td {
+    background: hsl(139 23% 17.0%)
+}
+:root[data-theme='dark'] .casting-list .casting-kell {
+    color: hsl(202 70% 72.7%)
+}
+:root[data-theme='dark'] .casting-plan-add {
+    border: 1px solid hsl(201 30% 25.7%);
+    background: hsl(203 40% 13.8%);
+    color: hsl(202 67% 65.2%)
+}
+:root[data-theme='dark'] .casting-plan-add:hover {
+    background: hsl(201 40% 17.6%)
+}
+:root[data-theme='dark'] .casting-success {
+    background: hsl(142 27% 17.1%);
+    border: 1px solid hsl(142 23% 25.3%);
+    color: hsl(145 49% 76.3%)
+}
+:root[data-theme='dark'] .statistics-imports > details > summary {
+    color: hsl(201 39% 69.0%)
+}
+:root[data-theme='dark'] .casting-list tr.casting-row-checked > td {
+    background: hsl(213 40% 16.5%);
+    border-bottom-color: hsl(212 35% 23.7%)
+}
+:root[data-theme='dark'] .casting-list tr.casting-row-checked:hover > td {
+    background: hsl(213 40% 18.4%)
+}
+:root[data-theme='dark'] .casting-ready.has-stock {
+    background: hsl(136 26% 19.8%);
+    color: hsl(143 59% 80.7%)
+}
+:root[data-theme='dark'] .casting-ready.empty-stock {
+    background: hsl(210 14% 14.8%);
+    color: hsl(207 13% 54.2%)
+}
+/*  forrás: app/report-analytics.css  */
+:root[data-theme='dark'] .ra-summary > div {
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .ra-summary span {
+    color: var(--ra-ink-2)
+}
+:root[data-theme='dark'] .ra-summary strong {
+    color: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-summary small {
+    color: var(--ra-muted)
+}
+:root[data-theme='dark'] .ra-heading {
+    color: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-legend {
+    color: var(--ra-ink-2)
+}
+:root[data-theme='dark'] .ra-swatch.actual {
+    background: var(--ra-series-1)
+}
+:root[data-theme='dark'] .ra-swatch.target {
+    background: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-svg g:focus .ra-hit, :root[data-theme='dark'] .ra-svg g:hover .ra-hit {
+    fill: hsl(206 51% 83.8% / 0.05)
+}
+:root[data-theme='dark'] .ra-bar.actual, :root[data-theme='dark'] .ra-bar.defect {
+    fill: var(--ra-series-1)
+}
+:root[data-theme='dark'] .ra-bar.scrap {
+    fill: var(--ra-series-2)
+}
+:root[data-theme='dark'] .ra-target {
+    stroke: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-axis {
+    stroke: var(--ra-axis)
+}
+:root[data-theme='dark'] .ra-grid {
+    stroke: var(--ra-grid)
+}
+:root[data-theme='dark'] .ra-label {
+    fill: var(--ra-ink-2)
+}
+:root[data-theme='dark'] .ra-tick {
+    fill: var(--ra-muted)
+}
+:root[data-theme='dark'] .ra-value {
+    fill: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-value-sub {
+    fill: var(--ra-muted)
+}
+:root[data-theme='dark'] .ra-direct {
+    fill: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-tooltip {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid rgba(11, 11, 11, 0.12);
+    color: var(--ra-ink-2)
+}
+:root[data-theme='dark'] .ra-tooltip strong {
+    color: var(--ra-ink)
+}
+:root[data-theme='dark'] .ra-table summary {
+    color: var(--ra-ink-2)
+}
+:root[data-theme='dark'] .ra-delta {
+    color: hsl(207 18% 73.3%)
+}
+:root[data-theme='dark'] .ra-delta.up b {
+    color: var(--ra-good, hsl(120 70% 83.5%))
+}
+:root[data-theme='dark'] .ra-delta.down b {
+    color: var(--ra-bad, hsl(3 70% 65.0%))
+}
+:root[data-theme='dark'] .ra-delta.muted {
+    color: hsl(207 18% 55.7%)
+}
+/*  forrás: app/tool-storage.css  */
+:root[data-theme='dark'] .ts-kpi {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .ts-kpi::before {
+    background: hsl(206 15% 24.3%)
+}
+:root[data-theme='dark'] .ts-kpi-stored::before {
+    background: var(--ts-stored)
+}
+:root[data-theme='dark'] .ts-kpi-machine::before {
+    background: var(--ts-machine)
+}
+:root[data-theme='dark'] .ts-kpi-repair::before {
+    background: var(--ts-repair)
+}
+:root[data-theme='dark'] .ts-kpi-none::before {
+    background: var(--ts-none)
+}
+:root[data-theme='dark'] .ts-kpi > span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-wh {
+    border: 1px solid var(--line);
+    background: hsl(207 15% 11.0%);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .ts-wh:hover {
+    border-color: hsl(205 26% 25.9%)
+}
+:root[data-theme='dark'] .ts-wh.active {
+    border-color: var(--blue)
+}
+:root[data-theme='dark'] .ts-wh > svg {
+    color: var(--blue)
+}
+:root[data-theme='dark'] .ts-wh em {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-fill {
+    background: hsl(207 17% 16.5%)
+}
+:root[data-theme='dark'] .ts-fill b {
+    background: var(--blue)
+}
+:root[data-theme='dark'] .ts-range {
+    background: hsl(204 21% 13.0%);
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .ts-range label {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-cell {
+    border: 1px dashed hsl(206 15% 23.4%);
+    background: hsl(200 33% 11.8%);
+    color: var(--ink)
+}
+:root[data-theme='dark'] .ts-cell.used {
+    border-color: #a9d9c1;
+    background: var(--ts-stored-bg)
+}
+:root[data-theme='dark'] .ts-cell.full {
+    border-color: #7cc3a0
+}
+:root[data-theme='dark'] .ts-cap {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-chips i {
+    background: hsl(207 15% 11.0%);
+    border: 1px solid hsl(148 24% 20.8%);
+    color: hsl(153 61% 80.2%)
+}
+:root[data-theme='dark'] .ts-chips em {
+    color: #9aabb8
+}
+:root[data-theme='dark'] .ts-empty {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-empty h2 {
+    color: var(--ink)
+}
+:root[data-theme='dark'] .ts-search {
+    border: 1px solid hsl(206 14% 19.8%);
+    background: hsl(207 15% 11.0%);
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-search:focus-within {
+    border-color: var(--blue)
+}
+:root[data-theme='dark'] .ts-count {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-stored {
+    color: var(--ts-stored);
+    background: var(--ts-stored-bg)
+}
+:root[data-theme='dark'] .ts-machine {
+    color: var(--ts-machine);
+    background: var(--ts-machine-bg)
+}
+:root[data-theme='dark'] .ts-repair {
+    color: var(--ts-repair);
+    background: var(--ts-repair-bg)
+}
+:root[data-theme='dark'] .ts-out {
+    color: var(--ts-out);
+    background: var(--ts-out-bg)
+}
+:root[data-theme='dark'] .ts-none {
+    color: var(--ts-none);
+    background: var(--ts-none-bg)
+}
+:root[data-theme='dark'] .ts-muted {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-inside li {
+    border: 1px solid var(--line)
+}
+:root[data-theme='dark'] .ts-cat {
+    background: var(--ts-machine-bg);
+    color: var(--ts-machine)
+}
+:root[data-theme='dark'] .ts-cat-form {
+    background: var(--ts-out-bg);
+    color: var(--ts-out)
+}
+:root[data-theme='dark'] .ts-cat-hand {
+    background: var(--ts-repair-bg);
+    color: var(--ts-repair)
+}
+:root[data-theme='dark'] .ts-asm-item {
+    color: var(--ink)
+}
+:root[data-theme='dark'] .ts-asm-item:hover {
+    background: var(--track, hsl(207 17% 16.5%))
+}
+:root[data-theme='dark'] .ts-asm-item.active {
+    border-color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 8%, transparent)
+}
+:root[data-theme='dark'] .ts-asm-item span {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-asm-item small.ok {
+    color: var(--ts-stored)
+}
+:root[data-theme='dark'] .ts-asm-item small.warn {
+    color: var(--ts-repair)
+}
+:root[data-theme='dark'] .ts-asm-sub {
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-asm-ready.ok {
+    color: var(--ts-stored);
+    background: var(--ts-stored-bg)
+}
+:root[data-theme='dark'] .ts-asm-ready.warn {
+    color: var(--ts-repair);
+    background: var(--ts-repair-bg)
+}
+:root[data-theme='dark'] .ts-chip {
+    border: 1px solid var(--line);
+    background: var(--surface, hsl(207 15% 11.0%));
+    color: var(--muted)
+}
+:root[data-theme='dark'] .ts-chip b {
+    color: var(--ink)
+}
+:root[data-theme='dark'] .ts-chip i {
+    color: var(--ts-out)
+}
+:root[data-theme='dark'] .ts-chip.on {
+    border-color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 12%, transparent);
+    color: var(--ink)
+}

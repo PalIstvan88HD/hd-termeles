@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {planCardData} from '../lib/plan-card.ts';
+import {importCatalog} from '../lib/catalog.ts';
+const tool={id:'t',kind:'tool',name:'Forma',sku:'SZ-001',serialNumber:'SN-123',attachments:[],toolIds:[],note:''};
+const product={id:'p',kind:'product',name:'Tartály',sku:'001',attachments:[{key:'catalog-files/test',type:'image/png',name:'photo'}],toolIds:['t'],note:'',weightKg:7,blackKg:2.5,naturalKg:4.5};
+let card=planCardData({productId:'p',product:'Régi név',mold:'SZ-001 · Forma'},[product,tool]);assert.equal(card.product.weightKg,7);assert.equal(card.tools[0].serialNumber,'SN-123');assert.equal(card.image.key,'catalog-files/test');
+card=planCardData({product:'Tartály',mold:'Ismeretlen másik forma'},[product,tool]);assert.equal(card.tools.length,0);
+const updated=importCatalog([['Cikkszám','Név','Súly kg','Fekete kg','Natúr kg'],['001','Tartály','7','2,5','4,5']],'product',[product]);assert.equal(updated.errors.length,0);assert.equal(updated.items[0].blackKg,2.5);assert.equal(updated.items[0].naturalKg,4.5);assert.equal(updated.items[0].attachments.length,1);
+assert.equal(importCatalog([['Cikkszám','Név','Fekete kg'],['001','Tartály','-1']],'product',[product]).errors.length,1);
+assert.equal(importCatalog([['Cikkszám','Név'],['001','Tartály']],'product',[product]).items[0].weightKg,7);
+assert.equal(importCatalog([['Cikkszám','Név','Sorozatszám'],['SZ-001','Forma','SN-999']],'tool',[tool]).items[0].serialNumber,'SN-999');
+console.log('Hover data: product identity, image, exact tool serial, no guessed serial, kg import, decimals and retained values passed.');

@@ -1,0 +1,206 @@
+/* Vezetői kimutatás kiegészítő nézetei (report-analytics.tsx).
+   Színek: a dataviz referenciapaletta 1. (kék) és 2. (narancs) helye, fehér felületen validálva. */
+.ra-panel {
+  --ra-series-1: #2a78d6;
+  --ra-series-2: #eb6834;
+  --ra-ink: #183449;
+  --ra-ink-2: #52514e;
+  --ra-muted: #898781;
+  --ra-grid: #e1e0d9;
+  --ra-axis: #c3c2b7;
+  --ra-good: #006300;
+  --ra-bad: #b4261e;
+}
+.ra-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.ra-summary > div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.ra-summary span {
+  display: block;
+  font-size: 12px;
+  color: var(--ra-ink-2);
+}
+.ra-summary strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ra-ink);
+  margin: 4px 0 2px;
+}
+.ra-summary strong.ra-text-value {
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ra-summary small {
+  font-size: 11px;
+  color: var(--ra-muted);
+}
+.ra-heading {
+  font-size: 14px;
+  color: var(--ra-ink);
+  margin: 22px 0 8px;
+}
+.ra-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ra-ink-2);
+  margin: 6px 0 4px;
+}
+.ra-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ra-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 0 3px 3px 0;
+}
+.ra-swatch.actual {
+  background: var(--ra-series-1);
+}
+.ra-swatch.target {
+  width: 2px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--ra-ink);
+}
+.ra-chart {
+  position: relative;
+  max-width: 900px;
+}
+.ra-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.ra-svg g:focus {
+  outline: none;
+}
+.ra-svg g:focus .ra-hit,
+.ra-svg g:hover .ra-hit {
+  fill: rgba(24, 52, 73, 0.05);
+}
+.ra-hit {
+  fill: transparent;
+}
+.ra-bar.actual,
+.ra-bar.defect {
+  fill: var(--ra-series-1);
+}
+.ra-bar.scrap {
+  fill: var(--ra-series-2);
+}
+.ra-target {
+  stroke: var(--ra-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ra-axis {
+  stroke: var(--ra-axis);
+  stroke-width: 1;
+}
+.ra-grid {
+  stroke: var(--ra-grid);
+  stroke-width: 1;
+}
+.ra-label {
+  font-size: 12px;
+  fill: var(--ra-ink-2);
+}
+.ra-tick {
+  font-size: 10px;
+  fill: var(--ra-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ra-value {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ra-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ra-value-sub {
+  font-weight: 400;
+  fill: var(--ra-muted);
+}
+.ra-direct {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ra-ink);
+}
+.ra-tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid rgba(11, 11, 11, 0.12);
+  box-shadow: 0 6px 18px rgba(16, 44, 67, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--ra-ink-2);
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  max-width: 280px;
+}
+.ra-tooltip strong {
+  color: var(--ra-ink);
+  font-size: 13px;
+}
+.ra-table {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.ra-table summary {
+  cursor: pointer;
+  color: var(--ra-ink-2);
+}
+.ra-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: 11px;
+}
+.ra-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #52514e;
+}
+.ra-delta.up b {
+  color: var(--ra-good, #006300);
+}
+.ra-delta.down b {
+  color: var(--ra-bad, #b4261e);
+}
+.ra-delta.muted {
+  color: #898781;
+}
+@media (max-width: 760px) {
+  .ra-summary {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .ra-tooltip {
+    display: none;
+  }
+  .ra-table[open] summary {
+    display: none;
+  }
+}

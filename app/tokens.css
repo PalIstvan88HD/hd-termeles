@@ -1,0 +1,108 @@
+/* Az egész program színei, méretei és árnyékai egy helyen, világos és sötét témára.
+   Minden más stílusfájl ezekre hivatkozik; új színt itt kell felvenni. */
+:root {
+  color-scheme: light;
+  /* márka */
+  --navy: #0f2a3f;
+  --blue: #1479bb;
+  --blue-strong: #0f659e;
+  --pale: #e8f2fa;
+  --accent-soft: #e8f2fa;
+  /* felületek és szöveg */
+  --bg: #f1f4f8;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --track: #e9eef2;
+  --chip: #ffffff;
+  --chip-shadow: 0 1px 2px #1a3d551f, 0 3px 10px #1a3d5514;
+  --ink: #142331;
+  --muted: #5f6f7b;
+  --line: #e3e9ef;
+  --line-strong: #cdd6dd;
+  /* állapot */
+  --ok: #1f8f62;
+  --ok-soft: #e3f5ec;
+  --warn: #a8700f;
+  --warn-soft: #fbf1dc;
+  --danger: #c23f3f;
+  --danger-soft: #fbe7e7;
+  /* MEO és hibabejelentés */
+  --fx-ok: #1f9d6b;
+  --fx-ok-soft: #e3f6ee;
+  --fx-repair: #d69e12;
+  --fx-repair-soft: #fdf3d8;
+  --fx-scrap: #d64545;
+  --fx-scrap-soft: #fbe5e5;
+  --fx-orange: #e07a1f;
+  /* oldalsáv (mindkét témában sötét) */
+  --side-bg: #0f2a3f;
+  --side-bg-2: #0a1f30;
+  --side-ink: #c5d4df;
+  --side-muted: #7f9bb1;
+  --side-line: #ffffff14;
+  /* forma */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-1: 0 1px 2px #10293d0d, 0 4px 14px #10293d0a;
+  --shadow-2: 0 2px 6px #10293d0f, 0 12px 32px #10293d1a;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--blue) 30%, transparent);
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --sidebar-w: 236px;
+  --topbar-h: 60px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --navy: #0a1621;
+  --blue: #4aa3e0;
+  --blue-strong: #6bb6e8;
+  --pale: #15304a;
+  --accent-soft: #17344d;
+  --bg: #0d1720;
+  --surface: #14212c;
+  --surface-2: #192834;
+  --track: #0c1822;
+  --chip: #1e3446;
+  --chip-shadow: 0 1px 2px #0006, 0 4px 14px #0005;
+  --ink: #e2eaf0;
+  --muted: #94a5b2;
+  --line: #253543;
+  --line-strong: #33495b;
+  --ok: #45c08c;
+  --ok-soft: #123a2c;
+  --warn: #e0b04a;
+  --warn-soft: #3b2f0c;
+  --danger: #ef7070;
+  --danger-soft: #3e1a1a;
+  --fx-ok-soft: #123a2c;
+  --fx-repair-soft: #3b2f0c;
+  --fx-scrap-soft: #3e1a1a;
+  --side-bg: #0b1824;
+  --side-bg-2: #08121b;
+  --shadow-1: 0 1px 2px #0006;
+  --shadow-2: 0 8px 28px #0007;
+}
+/* A kimutatás- és szerszámraktár-panelek saját színei sötét témában (eddig világos maradt a szöveg/háttér). */
+:root[data-theme='dark'] .ra-panel {
+  --ra-series-1: #5aa2ec;
+  --ra-series-2: #f08a5d;
+  --ra-ink: var(--ink);
+  --ra-ink-2: #c4cfd8;
+  --ra-muted: var(--muted);
+  --ra-grid: #2a3a48;
+  --ra-axis: #3c5062;
+  --ra-good: #45c08c;
+  --ra-bad: #ef7070;
+}
+:root[data-theme='dark'] .tool-storage {
+  --ts-stored: #45c08c;
+  --ts-stored-bg: #123a2c;
+  --ts-machine: #4aa3e0;
+  --ts-machine-bg: #17344d;
+  --ts-repair: #e0b04a;
+  --ts-repair-bg: #3b2f0c;
+  --ts-out: #a99be0;
+  --ts-out-bg: #2a2545;
+  --ts-none: #ef7070;
+  --ts-none-bg: #3e1a1a;
+}

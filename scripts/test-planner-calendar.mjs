@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {plannerDates,weekendDays,snapshotDays,dayLabel} from '../lib/planner-calendar.ts';
+const week='2026-11-09';
+assert.equal(plannerDates(week,{saturday:false,sunday:false}).length,5);
+assert.deepEqual(plannerDates(week,{saturday:true,sunday:false}).slice(5),['2026-11-14']);
+const sunday=plannerDates(week,{saturday:false,sunday:true});assert.deepEqual(sunday.slice(5),['2026-11-15']);assert.equal(dayLabel(sunday[5],true),'Vasárnap');assert.equal(dayLabel(sunday[5]),'V');
+assert.equal(plannerDates(week,{saturday:true,sunday:true}).length,7);
+assert.deepEqual(weekendDays({plannerWeekends:{[week]:true}},week),{saturday:true,sunday:true});
+assert.deepEqual(weekendDays({plannerWeekends:{[week]:true},plannerWorkdays:{[week]:{saturday:true,sunday:false}}},week),{saturday:true,sunday:false});
+assert.deepEqual(snapshotDays({showWeekends:true}),{saturday:true,sunday:true});
+assert.deepEqual(snapshotDays({showWeekends:true,showSunday:false}),{saturday:true,sunday:false});
+console.log('Planner calendar: all four combinations, correct Sunday-only labels, old settings and archived snapshots passed.');

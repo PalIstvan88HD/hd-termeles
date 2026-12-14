@@ -1,0 +1,23 @@
+// @ts-nocheck -- korábban típusellenőrzés nélküli .mjs teszt volt; az esbuild-es futtatóhoz lett .ts
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {parseOrderWorkbook} from '../lib/order-import.ts';
+import {demandResults,importOrderSnapshot,setDemandMapping,demandKey} from '../lib/orders.ts';
+import {savePlanDays} from '../lib/planner-days.ts';
+const row=(name,ordered=50,ready=10)=>({key:demandKey(name),name,ordered,ready,semi:null,kell:0,skus:[],sourceRow:3});
+const snapshot=(name='source.xls',rows=[row('Tartály')],hash='one')=>({id:crypto.randomUUID(),name,hash,importedAt:'2026-11-10T08:00:00Z',stockDate:'2026-11-10',planningFrom:'2026-11-10',rows});
+const base={plans:[],products:['Tartály'],catalog:[],shifts:[],imports:[],weeks:{},employees:[],settings:{am:8,pm:8},audit:[]};
+let state=importOrderSnapshot(base,snapshot());let r=demandResults(state)[0];assert.equal(r.need,40);assert.equal(r.remaining,40);assert.equal(r.days,6);
+const draft={id:crypto.randomUUID(),demandKey:row('Tartály').key,date:'2026-11-10',arm:'Ferry-1',row:0,side:'1. oldal',product:'Tartály',qty:7,mold:'SZ-01',change:false,note:'',prep:'Előkészítendő',done:false};
+state=savePlanDays(state,draft,['2026-11-10','2026-11-11','2026-11-12']).state;r=demandResults(state)[0];assert.equal(r.planned,21);assert.equal(r.remaining,19);assert.equal(r.days,3);assert.equal(r.status,'partial');assert.equal(r.row.ready,10);
+const fully=importOrderSnapshot(state,snapshot('new.xls',[row('Tartály',31,10)],'two'));r=demandResults(fully)[0];assert.equal(r.remaining,0);assert.equal(r.status,'planned');assert.equal(fully.orderData.history.length,1);assert.equal(fully.orderData.active.rows[0].ordered,31);
+assert.equal(demandResults(importOrderSnapshot(state,snapshot('new.xls',[row('Tartály',25,10)],'three')))[0].overplanned,6);
+const unknown=importOrderSnapshot(state,snapshot('missing.xls',[row('Tartály',50,null)],'missing'));assert.equal(demandResults(unknown)[0].remaining,null);assert.equal(demandResults(unknown)[0].status,'missing');
+const unknownGoal={...state,plans:[{...draft,qty:null}]};assert.equal(demandResults(unknownGoal)[0].remaining,null);assert.equal(demandResults(unknownGoal)[0].status,'uncertain');
+const maintenanceDone={...state,plans:state.plans.map(p=>({...p,done:true,prep:'Előkészítve'}))};assert.equal(demandResults(maintenanceDone)[0].planned,21);
+const cutoff={...state,orderData:{...state.orderData,active:{...state.orderData.active,planningFrom:'2026-11-12'}}};assert.equal(demandResults(cutoff)[0].planned,7);
+const semiState={...state,orderData:{...state.orderData,subtractSemi:true,active:{...state.orderData.active,rows:[{...row('Tartály'),semi:5}]}}};assert.equal(demandResults(semiState)[0].need,35);assert.equal(demandResults({...semiState,orderData:{...semiState.orderData,active:{...semiState.orderData.active,rows:[row('Tartály')]}}})[0].need,null);
+let ambiguous=importOrderSnapshot({...base,plans:[{...draft,demandKey:undefined,productId:'p'}],products:[],catalog:[{id:'p',kind:'product',sku:'01',name:'Test',toolIds:[],note:'',attachments:[]}]},snapshot('a.xls',[row('A'),row('B')]));ambiguous=setDemandMapping(setDemandMapping(ambiguous,row('A').key,{id:'p',name:'Test'}),row('B').key,{id:'p',name:'Test'});let ar=demandResults(ambiguous);assert.equal(ar.reduce((n,r)=>n+r.planned,0),0);assert.ok(ar.every(r=>r.status==='uncertain'));ambiguous={...ambiguous,plans:[{...ambiguous.plans[0],demandKey:row('A').key}]};ar=demandResults(ambiguous);assert.equal(ar[0].planned,7);assert.equal(ar[1].planned,0);
+let repeat=importOrderSnapshot(fully,fully.orderData.active);assert.equal(repeat.orderData.active.rows[0].ordered,31);assert.equal(repeat.orderData.history.length,1);
+let fixtureCount=0;if(fs.existsSync('tmp/orders-fixtures.json'))for(const f of JSON.parse(fs.readFileSync('tmp/orders-fixtures.json','utf8'))){const bytes=fs.readFileSync(f.file);if(f.reject){assert.throws(()=>parseOrderWorkbook(bytes,f.file,'2026-11-10'),/Munka1/);continue}const parsed=parseOrderWorkbook(bytes,f.file,'2026-11-10');assert.equal(parsed.errors.length,0,parsed.errors.join(' / '));assert.equal(parsed.snapshot.rows.length,f.rows.length);for(let i=0;i<f.rows.length;i++)for(const k of ['name','ordered','ready','semi','sourceRow'])assert.equal(parsed.snapshot.rows[i][k],f.rows[i][k],`${f.file} row ${i} ${k}`);assert.ok(parsed.snapshot.stockDate.startsWith('2024-05-'));fixtureCount++}
+console.log(`Orders passed: 3 × 7 = 21, stock/plan separation, partial/blue/covered states, missing input, cutoff, half-ready option, no double-count across shared products, snapshot replacement and ${fixtureCount} real XLS files cross-checked.`);

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1793954540167,
+      "tag": "0000_graceful_red_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1793971734573,
+      "tag": "0001_wakeful_the_initiative",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794302686543,
+      "tag": "0002_mean_warstar",
+      "breakpoints": true
+    }
+  ]
+}
