@@ -3,6 +3,7 @@
 // fájlbehúzás / -választás és az automatikus import mappájának beállítása.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  BookOpen,
   CheckCircle2,
   ClipboardList,
   Factory,
@@ -29,6 +30,7 @@ const icons: Record<ImportKind, typeof Factory> = {
   orders: ShoppingCart,
   components: Layers,
   stock: PackageOpen,
+  catalog: BookOpen,
 };
 const ago = (iso?: string) => {
   if (!iso) return '';

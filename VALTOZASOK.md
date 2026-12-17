@@ -212,6 +212,12 @@ Ez a forrás még nincs Git alatt, ezért itt vezetjük a módosításokat. Az e
 - Valós mappán szimulálva (a valós adatbázis másolatán): előre és visszafelé betöltve is azonos eredmény; 2025-06 (teszt.xls) bekerül, 2026 jan–júl a teljesebb exportokra javul. A `CSVExportKöltségek` CSV-k nem használhatók (az egyik üres, a másikban elcsúsznak az oszlopok).
 - Új teszt: `test-material-merge`. tsc hibátlan, 51 tesztből ugyanaz a 12 régi hiba.
 
+## 124. Cikktörzs-mappa, új cikkek felvétele (szervercsomag 1.4.49, 2026-12-17)
+
+- A cikkszám-import (Cikktörzs → „Cikkszám-import · cikktörzs”) a még nem szereplő gyártott cikkeket (2-essel kezdődő cikkszám) új termékként felveszi, súllyal és cikktörzs-adatokkal; a 3-as, 4-es (kész- és kereskedelmi) cikkek kimaradnak. Eddig csak a meglévő termékeket egészítette ki, az új cikkek csendben elvesztek (pl. Test VARIO XL 5M3 START).
+- Új importtípus és figyelt mappa: Adatimport → „Cikktörzs” (`catalog`, Dockerben `/import/cikktorzs`, vagyis `\\192.168.11.14\hd-import\cikktorzs`; `HD_MAPPA_CATALOG`). A mappába tett cikktörzs-exportot a szerver magától betölti.
+- Az automatikusan felvett új cikkekhez a szerver háttérben képet (webáruház cikkszám szerint, weboldalak név szerint), árat és súlyt keres (`lib/catalog-enrich.ts`, `enrichNew` a server.js-ben); a bizonytalan névtalálat jóváhagyásra vár (piros sor).
+
 ## 123. Ki dolgozik ma: szabadságnaptár (szervercsomag 1.4.48, 2026-12-09)
 
 - A „Ki dolgozik ma” a jóváhagyott szabadságokat is figyelembe veszi (`/api/lead?view=leaves`): aki ma szabadságon van, a Szabadságon csoportba kerül akkor is, ha nincs a beosztásban, vagy dolgozóként van beosztva (kivéve, ha a PDA-n időben / késve jelenlévőnek rögzítették). Eddig csak a beosztás „Szabadság” sorai számítottak.

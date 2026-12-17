@@ -1,6 +1,7 @@
 // Cikkszám-import: a vállalatirányítási rendszer cikktörzs-exportjából (Megnevezés, Cikkszám/Kód, Tömeg,
 // Termékcsoport, ME, Eladási ár) kiegészíti a meglévő termékeket. A párosítás név szerint történik
-// (ékezet/írásjel nélkül, a „TEST ” előtag mindkét irányban figyelmen kívül hagyva).
+// (ékezet/írásjel nélkül, a „TEST ” előtag mindkét irányban figyelmen kívül hagyva). A még nem szereplő gyártott
+// cikkeket (2-essel kezdődő cikkszám) új termékként felveszi; a kész- és kereskedelmi cikkek (3…, 4…) kimaradnak.
 import * as XLSX from 'xlsx';
 import * as cptable from 'xlsx/dist/cpexcel.full.mjs';
 import { findHeader } from './header-match';
@@ -94,6 +95,8 @@ export function parseErpRows(grid: unknown[][]): ErpRow[] {
 export type ErpImportPlan = {
   items: CatalogItem[];
   matched: { name: string; sku: string; erpName: string }[];
+  /** új gyártott cikkek (a cikktörzsben még nem szerepeltek) */
+  added: { name: string; sku: string }[];
   unmatched: string[];
   sameSku: string[];
   rows: number;
@@ -111,7 +114,8 @@ export function planErpImport(
     items: CatalogItem[] = [],
     matched: ErpImportPlan['matched'] = [],
     unmatched: string[] = [],
-    sameSku: string[] = [];
+    sameSku: string[] = [],
+    added: ErpImportPlan['added'] = [];
   for (const p of catalogItems(state.catalog, state.products).filter(x => x.kind === 'product')) {
     const r = byKey.get(searchKey(p.name)) ?? byKey.get(bare(p.name));
     if (!r) {
@@ -143,5 +147,28 @@ export function planErpImport(
     });
     matched.push({ name: p.name, sku, erpName: r.name });
   }
-  return { items, matched, unmatched, sameSku, rows: rows.length };
+  const names = new Set(
+    catalogItems(state.catalog, state.products)
+      .filter(x => x.kind === 'product')
+      .flatMap(p => [searchKey(p.name), bare(p.name)]),
+  );
+  for (const r of rows) {
+    const k = searchKey(r.sku);
+    if (!/^2\d{5,}$/.test(r.sku) || usedSku.has(k) || names.has(searchKey(r.name)) || names.has(bare(r.name))) continue;
+    usedSku.add(k);
+    names.add(searchKey(r.name));
+    items.push({
+      id: newId(),
+      kind: 'product',
+      sku: r.sku,
+      name: r.name,
+      toolIds: [],
+      note: '',
+      attachments: [],
+      weightKg: r.weightKg,
+      erp: { name: r.name, group: r.group, unit: r.unit, net: r.net, gross: r.gross },
+    });
+    added.push({ name: r.name, sku: r.sku });
+  }
+  return { items, matched, unmatched, sameSku, added, rows: rows.length };
 }

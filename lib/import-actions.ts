@@ -5,7 +5,7 @@ import { importCastingList } from './casting-list';
 import { importManufacturing, type DemandFile, type StockFile } from './manufacturing';
 import { addMaterialBatch, MaterialImportSkipped, type MaterialBatch } from './materials';
 
-export type ImportKind = 'production' | 'castingList' | 'material' | 'orders' | 'components' | 'stock';
+export type ImportKind = 'production' | 'castingList' | 'material' | 'orders' | 'components' | 'stock' | 'catalog';
 export const importKinds: { key: ImportKind; label: string; hint: string }[] = [
   {
     key: 'production',
@@ -25,6 +25,11 @@ export const importKinds: { key: ImportKind; label: string; hint: string }[] = [
   { key: 'orders', label: 'Rendelések', hint: 'Cikkszámos rendelési export a kimutatásokhoz.' },
   { key: 'components', label: 'Részalkatrészek', hint: 'Késztermékek és részalkatrészek kapcsolata a kimutatásokhoz.' },
   { key: 'stock', label: 'Készlet', hint: 'Aktuális (SharePoint) készletadatok a kimutatásokhoz.' },
+  {
+    key: 'catalog',
+    label: 'Cikktörzs',
+    hint: 'Cikktörzs-export: a meglévő termékeket kiegészíti, az új gyártott (2-es cikkszámú) cikkeket felveszi; a szerver az újakhoz képet, árat, súlyt keres a weboldalakon.',
+  },
 ];
 export const importLabel = (k: ImportKind) => importKinds.find(x => x.key === k)?.label ?? k;
 export const isExcel = (name: string) => /\.xlsx?$/i.test(name) && !name.startsWith('~$');
@@ -33,6 +38,29 @@ export async function sha256(bytes: ArrayBuffer) {
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
     .map(v => v.toString(16).padStart(2, '0'))
     .join('');
+}
+
+/** Cikktörzs-export: meglévő termékek kiegészítése és az új gyártott cikkek felvétele (csak a ténylegesen változó tételek). */
+export async function catalogFromFile(file: File, data: State) {
+  if (file.size > 20_000_000) throw Error('Legfeljebb 20 MB-os Excel tölthető fel.');
+  const { readErpWorkbook, planErpImport } = await import('./erp-import');
+  const plan = planErpImport(data, readErpWorkbook(await file.arrayBuffer()), () => crypto.randomUUID());
+  const current = data.catalog ?? [],
+    byId = new Map(current.map(p => [p.id, p]));
+  const changed = plan.items.filter(i => JSON.stringify(byId.get(i.id)) !== JSON.stringify(i));
+  const updated = changed.length - plan.added.length;
+  const message =
+    `${file.name} · ${plan.rows} cikk · ${plan.added.length} új gyártott cikk` +
+    (plan.added.length ? ' (' + plan.added.map(a => a.sku).join(', ') + ')' : '') +
+    ` · ${updated} termék frissítve`;
+  if (!changed.length) return { state: data, message, log: message, added: plan.added };
+  const ids = new Set(changed.map(p => p.id));
+  return {
+    state: { ...data, catalog: [...current.filter(p => !ids.has(p.id)), ...changed] },
+    message,
+    log: 'Cikktörzs-import: ' + message,
+    added: plan.added,
+  };
 }
 
 export async function castingListFromFile(file: File, data: State, today: string, week?: string) {
@@ -110,7 +138,9 @@ export async function statisticsFromFile(
   if (file.size > 25_000_000) throw Error('Legfeljebb 25 MB-os Excel választható.');
   const bytes = await file.arrayBuffer(),
     hash = await sha256(bytes),
-    { readManufacturingGrid, parseDemandGrid, stockColumns, parseStockGrid, readyFromWorkbook } = await import('./manufacturing-import');
+    { readManufacturingGrid, parseDemandGrid, stockColumns, parseStockGrid, readyFromWorkbook } = await import(
+      './manufacturing-import'
+    );
   // készlet: a dátum a fájlnévből (pl. „Készlet 11.24.xlsx”); régebbi fájl nem írja felül a frissebb készletet
   const stockLib = kind === 'stock' ? await import('./stock-list') : null;
   const stockDate = stockLib ? (opts.date ?? stockLib.stockFileDate(file.name, file.lastModified, today)) : '';
@@ -211,6 +241,7 @@ export function lastImport(data: State, kind: ImportKind): { name: string; at?: 
     const b = data.materialImports?.at(-1);
     return b ? { name: b.name, at: b.at } : null;
   }
+  if (kind === 'catalog') return null;
   if (kind === 'castingList') {
     const s = data.orderData?.active;
     return s ? { name: s.name, at: s.importedAt } : null;

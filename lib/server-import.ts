@@ -3,11 +3,17 @@
 // egyetlen fájlba csomagolva tölti be; az állapot beolvasását és mentését a szerver végzi.
 import type { State } from './model';
 import type { ImportKind } from './import-actions';
-import { castingListFromFile, materialFromFile, statisticsFromFile } from './import-actions';
+import { catalogFromFile, castingListFromFile, materialFromFile, statisticsFromFile } from './import-actions';
 import { importProductionFile } from './production-import';
 import { readProductionFile } from './production-preview';
 
-export type ServerImportResult = { state: State | null; message: string; log: string };
+/** added: cikktörzs-importnál az új cikkek (a szerver ezekhez keres képet, árat, súlyt) */
+export type ServerImportResult = {
+  state: State | null;
+  message: string;
+  log: string;
+  added?: { name: string; sku: string }[];
+};
 
 /** Egy fájl importja az adott állapotra. `state: null` = nincs változás (pl. már betöltött fájl). */
 export async function runServerImport(
@@ -27,6 +33,10 @@ export async function runServerImport(
     const s = saved as { state: State; message: string } | null;
     return { state: s?.state ?? null, message, log: s?.message ?? message };
   }
+  if (kind === 'catalog') {
+    const c = await catalogFromFile(file, state);
+    return { state: c.state === state ? null : c.state, message: c.message, log: c.log, added: c.added };
+  }
   const r =
     kind === 'castingList'
       ? await castingListFromFile(file, state, today)
@@ -36,3 +46,4 @@ export async function runServerImport(
           await statisticsFromFile(kind, file, state, today, kind === 'stock' ? { sum: true } : {});
   return { state: r.state === state ? null : r.state, message: r.message, log: r.log };
 }
+export { enrichCatalog } from './catalog-enrich';

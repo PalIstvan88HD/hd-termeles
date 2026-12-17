@@ -151,12 +151,19 @@ export default function CatalogManager({
   async function nameImages(catalog: CatalogItem[]) {
     const hasImage = (p: CatalogItem) => p.attachments.some(a => a.type.startsWith('image/'));
     const items = catalog.filter(p => p.kind === 'product' && !p.webSuggestion && (!hasImage(p) || !p.weightKg));
-    if (!items.length) return { catalog, changed: false, summary: '—', text: 'Név szerint: nincs kép vagy súly nélküli termék.' };
+    if (!items.length)
+      return { catalog, changed: false, summary: '—', text: 'Név szerint: nincs kép vagy súly nélküli termék.' };
     const r = await fetch('/api/catalog/web-match', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          items: items.map(p => ({ id: p.id, name: p.name, sku: p.sku, needImage: !hasImage(p), needWeight: !p.weightKg })),
+          items: items.map(p => ({
+            id: p.id,
+            name: p.name,
+            sku: p.sku,
+            needImage: !hasImage(p),
+            needWeight: !p.weightKg,
+          })),
         }),
       }),
       j = (await r.json()) as {
@@ -175,7 +182,12 @@ export default function CatalogManager({
     const byId = new Map(catalog.map(p => [p.id, p]));
     const hits = (j.found ?? []).filter(f => !byId.get(f.id)?.webRejected?.includes(f.page));
     if (!hits.length)
-      return { catalog, changed: false, summary: '0', text: `Név szerint ${items.length} terméket kerestem, nem találtam képet vagy súlyt.` };
+      return {
+        catalog,
+        changed: false,
+        summary: '0',
+        text: `Név szerint ${items.length} terméket kerestem, nem találtam képet vagy súlyt.`,
+      };
     let images = 0,
       weights = 0,
       unsure = 0;
@@ -375,12 +387,12 @@ export default function CatalogManager({
       if (
         !(await save(
           { ...data, catalog: merge(erpPlan.items) },
-          `Cikkszám-import: ${erpPlan.matched.length} termék kiegészítve a cikktörzsből`,
+          `Cikkszám-import: ${erpPlan.matched.length} termék kiegészítve, ${erpPlan.added.length} új gyártott cikk felvéve a cikktörzsből`,
         ))
       )
         throw Error('A cikkszám-import mentése nem sikerült.');
       setWebResult(
-        `${erpPlan.matched.length} termék kapott cikkszámot, tömeget, termékcsoportot és listaárat a cikktörzsből. Most a kép- és árbetöltés is ezekre a cikkszámokra fut.`,
+        `${erpPlan.matched.length} termék kiegészítve, ${erpPlan.added.length} új gyártott cikk felvéve a cikktörzsből. Most a kép- és árbetöltés is ezekre a cikkszámokra fut.`,
       );
       setErpPlan(null);
     } catch (e) {
@@ -530,7 +542,9 @@ export default function CatalogManager({
               <h2>Cikkszám-import · cikktörzs</h2>
               <p>
                 A vállalatirányítási rendszer cikktörzs-exportja (Megnevezés, Cikkszám/Kód, Tömeg, Termékcsoport, ME,
-                Eladási ár). A termékeket név szerint párosítja, és kiegészíti őket; mentés előtt előnézetet mutat.
+                Eladási ár). A termékeket név szerint párosítja és kiegészíti, a még nem szereplő gyártott (2-es
+                cikkszámú) cikkeket új termékként felveszi; mentés előtt előnézetet mutat. Az Adatimport „Cikktörzs”
+                mappájába tett fájlt a szerver magától betölti, és az új cikkekhez képet, árat, súlyt keres.
               </p>
             </div>
             <label className="button primary file-button">
@@ -558,6 +572,9 @@ export default function CatalogManager({
                 <span className="bad">
                   <b>{erpPlan.unmatched.length}</b> termékhez nincs azonos nevű cikk
                 </span>
+                <span className="ok">
+                  <b>{erpPlan.added.length}</b> új gyártott cikk
+                </span>
                 {erpPlan.sameSku.length > 0 && (
                   <span>
                     <b>{erpPlan.sameSku.length}</b> névváltozat ugyanazzal a cikkszámmal (kihagyva)
@@ -574,6 +591,18 @@ export default function CatalogManager({
                   ))}
                 </ul>
               </details>
+              {erpPlan.added.length > 0 && (
+                <details open>
+                  <summary>Új gyártott cikkek</summary>
+                  <ul>
+                    {erpPlan.added.map(m => (
+                      <li key={m.sku}>
+                        <b>{m.sku}</b> · {m.name}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
               {erpPlan.unmatched.length > 0 && (
                 <details>
                   <summary>Nem párosított termékek</summary>
@@ -590,7 +619,7 @@ export default function CatalogManager({
                   disabled={busy || working || !erpPlan.items.length}
                   onClick={() => void saveErp()}
                 >
-                  {erpPlan.matched.length} termék kiegészítése
+                  {erpPlan.matched.length} termék kiegészítése, {erpPlan.added.length} új felvétele
                 </button>
                 <button className="button" onClick={() => setErpPlan(null)}>
                   Mégse
@@ -1010,7 +1039,10 @@ export default function CatalogManager({
                         rel="noreferrer"
                         title={'Javasolt kép: ' + p.webSuggestion.title}
                       >
-                        <img src={'/api/catalog/file?key=' + encodeURIComponent(p.webSuggestion.key)} alt="Javasolt kép" />
+                        <img
+                          src={'/api/catalog/file?key=' + encodeURIComponent(p.webSuggestion.key)}
+                          alt="Javasolt kép"
+                        />
                       </a>
                     )}
                     <button
@@ -1055,10 +1087,14 @@ export default function CatalogManager({
                           <small>
                             Bizonytalan webes találat ({Math.round(p.webSuggestion.score * 100)}% egyezés):{' '}
                             <a href={p.webSuggestion.page} target="_blank" rel="noreferrer">
-                              {p.webSuggestion.title} · {p.webSuggestion.page.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}
+                              {p.webSuggestion.title} ·{' '}
+                              {p.webSuggestion.page.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}
                             </a>
                             {' · '}
-                            {[p.webSuggestion.key ? 'kép' : '', p.webSuggestion.weightKg ? 'súly: ' + p.webSuggestion.weightKg + ' kg' : '']
+                            {[
+                              p.webSuggestion.key ? 'kép' : '',
+                              p.webSuggestion.weightKg ? 'súly: ' + p.webSuggestion.weightKg + ' kg' : '',
+                            ]
                               .filter(Boolean)
                               .join(', ')}
                           </small>

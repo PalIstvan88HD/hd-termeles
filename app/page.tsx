@@ -117,6 +117,7 @@ import InfoDot from './info-dot';
 import Choice, { machineOptions } from './choice';
 import {
   castingListFromFile,
+  catalogFromFile,
   importLabel,
   materialFromFile,
   statisticsFromFile,
@@ -1098,9 +1099,11 @@ export default function Home() {
     const r =
       kind === 'castingList'
         ? await castingListFromFile(file, current, today())
-        : kind === 'material'
-          ? await materialFromFile(file, current)
-          : await statisticsFromFile(kind, file, current, today());
+        : kind === 'catalog'
+          ? await catalogFromFile(file, current)
+          : kind === 'material'
+            ? await materialFromFile(file, current)
+            : await statisticsFromFile(kind, file, current, today());
     // nincs változás (pl. már betöltött vagy régebbi export): nem mentünk, csak jelezzük
     if (r.state === current) return r.message;
     let failure = 'A mentés nem sikerült. A korábbi adatok megmaradtak.';

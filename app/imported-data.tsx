@@ -81,6 +81,7 @@ export function importSources(data: State, kind: ImportKind): Source[] {
       cols: ['date', 'sku', 'group', 'kg'].map(k => ({ key: k, label: labels[k], num: numeric.has(k) })),
       rows: b.records as unknown as Record<string, unknown>[],
     }));
+  if (kind === 'catalog') return [];
   if (kind === 'castingList') {
     const s = data.orderData?.active as unknown as
       | { id?: string; name: string; importedAt?: string; rows?: Record<string, unknown>[] }
