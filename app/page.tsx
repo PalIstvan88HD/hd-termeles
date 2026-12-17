@@ -147,6 +147,7 @@ const EmployeePhotosManager = lazy(() => import('./employee-photos'));
 const JobRoles = lazy(() => import('./job-roles'));
 const ShiftGroupManager = lazy(() => import('./shift-group-manager'));
 const OrganizationChart = lazy(() => import('./organization-chart'));
+const SeniorityList = lazy(() => import('./seniority-list'));
 const StockList = lazy(() => import('./stock-list'));
 const WmsDesk = lazy(() => import('./wms-desk'));
 const LeadDesk = lazy(() => import('./lead-desk'));
@@ -1183,6 +1184,12 @@ export default function Home() {
           hint: 'Gépkezelő párosok, normák és a csapatok mért anyagfelhasználása.',
         },
         { key: 'org', label: 'Szervezeti ábra', Icon: Network, hint: 'Ki kinek a vezetője; PDF-ben is letölthető.' },
+        {
+          key: 'seniority',
+          label: 'Ki mióta',
+          Icon: UserRound,
+          hint: 'Minden aktív kolléga belépésének napja és a Rotatechnél töltött idő, a legrégebbi elöl.',
+        },
       ],
     },
     quality: {
@@ -2477,6 +2484,9 @@ export default function Home() {
                 busy={busy}
                 save={save}
               />
+            )}
+            {tab === 'shifts' && sub === 'seniority' && (
+              <SeniorityList data={data} today={today()} extra={extraNames} photos={photos} />
             )}
             {tab === 'shifts' && sub === 'org' && (
               <OrganizationChart photos={photos} busy={busy} save={save} data={data} extra={extraNames} />

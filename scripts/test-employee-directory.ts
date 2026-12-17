@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {activeEmployees,addEmployee,archiveEmployee,validateInactiveAssignments} from '../lib/employee-directory';
+import {activeEmployees,addEmployee,archiveEmployee,validateInactiveAssignments,seniorityList} from '../lib/employee-directory';
 import type {State,Shift} from '../lib/model';
 const shift:Shift={id:'s1',name:'Régi Kolléga',date:'2026-11-13',area:'Ferry',shift:'Délelőtt',slot:'1. hely',row:0,status:'Beosztva',hours:8,actual:null};
 const state:State={plans:[],shifts:[shift],imports:[{id:'b1',name:'raw.xlsx',at:'',dates:['2026-11-13'],rows:1,records:[{date:'2026-11-13',arm:'Ferry-1',product:'A',kind:'Termék',qty:7,scrap:0,employee:'Régi Kolléga'}]}],employees:['Aktív Kolléga','Régi Kolléga'],products:[],weeks:{},settings:{am:8,pm:8},audit:[]};
@@ -8,3 +8,6 @@ assert.throws(()=>validateInactiveAssignments([...archived.shifts,{...shift,id:'
 const added=addEmployee(archived,'  Új   Kolléga  ',['Archív Név']);assert.ok(activeEmployees(added).includes('Új Kolléga'));assert.throws(()=>addEmployee(added,'új kolléga'),/már szerepel/);assert.throws(()=>addEmployee(added,''));assert.throws(()=>addEmployee(added,'x'.repeat(151)));assert.throws(()=>addEmployee(added,'Archív Név',['Archív Név']),/már szerepel/);
 const reactivated=addEmployee(added,'Régi Kolléga');assert.equal(reactivated.inactiveEmployees?.length,0);assert.ok(activeEmployees(reactivated).includes('Régi Kolléga'));assert.equal(reactivated.imports,state.imports);assert.equal(reactivated.shifts,state.shifts);
 console.log('PASS: adding, duplicate detection, normalized archival, import-resistant active filtering, historical preservation, explicit reactivation, and preventing new inactive assignments while allowing historical status edits.');
+const sen=seniorityList({...state,employeeProfiles:{'aktív kolléga':{role:'Gépkezelő',shiftCount:2,joined:'2010-12-18'}}},'2026-12-17',['Új Ember']);
+assert.deepEqual(sen.map(s=>[s.name,s.joined,s.fromProfile,s.years,s.months]),[['Aktív Kolléga','2010-12-18',true,15,11],['Régi Kolléga','2026-11-13',false,0,1],['Új Ember','',false,0,0]]);
+console.log('PASS: seniority list (profile join date, first shift fallback, unknown last).');

@@ -212,6 +212,13 @@ Ez a forrás még nincs Git alatt, ezért itt vezetjük a módosításokat. Az e
 - Valós mappán szimulálva (a valós adatbázis másolatán): előre és visszafelé betöltve is azonos eredmény; 2025-06 (teszt.xls) bekerül, 2026 jan–júl a teljesebb exportokra javul. A `CSVExportKöltségek` CSV-k nem használhatók (az egyik üres, a másikban elcsúsznak az oszlopok).
 - Új teszt: `test-material-merge`. tsc hibátlan, 51 tesztből ugyanaz a 12 régi hiba.
 
+## 126. Ki mióta: fénykép és PDF (szervercsomag 1.4.51, 2026-12-17)
+- A Ki mióta lista a kollégák fényképét is mutatja, és PDF-be exportálható (A4 álló, fényképpel, oldaltöréssel): `GET /api/reports/seniority`, `lib/seniority-pdf.ts`. Teszt: `scripts/test-organization.ts`.
+
+## 125. Ki mióta dolgozik a Rotatechnél (szervercsomag 1.4.50, 2026-12-17)
+- Műszak és személyzet → új „Ki mióta” csempe: minden aktív kolléga belépésének napja és a nálunk töltött idő (év, hónap), a legrégebbi elöl.
+- Belépés: a Kollégák adatlapján (HR-import) megadott nap; ha hiányzik, az első beosztott nap dőlten, ha az sincs, a lista végén. Új: `seniorityList` (`lib/employee-directory.ts`), `app/seniority-list.tsx`; teszt: `scripts/test-employee-directory.ts`.
+
 ## 124. Cikktörzs-mappa, új cikkek felvétele (szervercsomag 1.4.49, 2026-12-17)
 
 - A cikkszám-import (Cikktörzs → „Cikkszám-import · cikktörzs”) a még nem szereplő gyártott cikkeket (2-essel kezdődő cikkszám) új termékként felveszi, súllyal és cikktörzs-adatokkal; a 3-as, 4-es (kész- és kereskedelmi) cikkek kimaradnak. Eddig csak a meglévő termékeket egészítette ki, az új cikkek csendben elvesztek (pl. Test VARIO XL 5M3 START).

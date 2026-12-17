@@ -9,6 +9,7 @@ import {addEmployee,archiveEmployee} from '../lib/employee-directory';
 import {setEmployeeProfile,addJobRole,removeJobRole,jobRoles,validateEmployeeOrganization} from '../lib/employee-profiles';
 import {organizationTree,layoutOrganization} from '../lib/organization';
 import {organizationPDF} from '../lib/organization-pdf';
+import {seniorityPDF} from '../lib/seniority-pdf';
 import EmployeePhotosManager from '../app/employee-photos';
 import OrganizationChart from '../app/organization-chart';
 import {PUT,GET} from '../app/api/state/route';
@@ -41,3 +42,4 @@ response=await PUT(request(older,saved.revision));assert.equal(response.status,2
 const bad=structuredClone(saved.state);bad.employeeProfiles[employeeKey('Műszak Vezető')].managerRole='Utómunkás';assert.equal((await PUT(request(bad,saved.revision))).status,400);
 const reloaded=await (await GET()).json();assert.equal(reloaded.revision,saved.revision);assert.equal(organizationTree(reloaded.state).count,7);
 console.log('PASS: dynamic job roles, in-use deletion protection, explicit manager hierarchy, self/cycle/unknown-manager prevention, one-transaction employee creation, always-visible plus tile, SVG hierarchy, readable multipage PDF, real persistence and old-client preservation.');
+pdf=await PDFDocument.load(await seniorityPDF(large,'2026-12-17'));assert.ok(pdf.getPageCount()>=2,'Seniority PDF paginates');console.log('PASS: seniority PDF.');

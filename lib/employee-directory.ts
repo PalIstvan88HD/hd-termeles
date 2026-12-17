@@ -76,3 +76,31 @@ export function validateInactiveAssignments(incoming: Shift[], previous: Shift[]
       );
   }
 }
+
+/** Ki mióta dolgozik nálunk: belépés az adatlapról, ha nincs, az első beosztott nap; a legrégebbi elöl, ismeretlen a végén. */
+export function seniorityList(state: State, today: string, extra: string[] = []) {
+  const first = new Map<string, string>();
+  for (const s of state.shifts) {
+    const k = employeeKey(s.name ?? '');
+    if (k && s.date && (!first.has(k) || s.date < first.get(k)!)) first.set(k, s.date);
+  }
+  return activeEmployees(state, extra)
+    .map(name => {
+      const k = employeeKey(name),
+        p = state.employeeProfiles?.[k],
+        fromProfile = /^\d{4}-\d{2}-\d{2}$/.test(p?.joined ?? ''),
+        joined = fromProfile ? p!.joined! : (first.get(k) ?? '');
+      let months = 0;
+      if (joined && joined <= today)
+        months =
+          (Number(today.slice(0, 4)) - Number(joined.slice(0, 4))) * 12 +
+          Number(today.slice(5, 7)) -
+          Number(joined.slice(5, 7)) -
+          (today.slice(8) < joined.slice(8) ? 1 : 0);
+      return { name, role: p?.role ?? '', joined, fromProfile, years: Math.floor(months / 12), months: months % 12 };
+    })
+    .sort((a, b) => (a.joined || '9').localeCompare(b.joined || '9') || a.name.localeCompare(b.name, 'hu-HU'));
+}
+
+export const tenureText = (r: { joined: string; years: number; months: number }) =>
+  r.joined ? (r.years ? `${r.years} év ` : '') + `${r.months} hónap` : '';
